@@ -5,96 +5,99 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Producto — La Mesa del Justo</title>
 <meta name="description" content="Detalle del producto, precio y disponibilidad.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 
 </head>
 <body>
 <header>
-<div class="letrero">
 <div class="header-inner">
-<a href="index.html" class="brand">La Mesa del Justo<small>Alimentos saludables</small></a>
-<div class="acciones">
-<a class="enlace-red" data-ig href="contacto.html" target="_blank" rel="noopener">Instagram</a>
-<a class="enlace-red" data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener">WhatsApp</a>
-<button class="boton-carrito" data-abrir-carrito aria-label="Ver mi pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><span>Mi pedido</span><span class="badge-contador hidden">0</span></button>
-<button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-principal">Menú</button>
-</div>
-</div>
-</div>
-<div class="toldo">
-<nav class="nav-principal" id="nav-principal" aria-label="Secciones">
+<a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
+<nav class="nav-principal" id="nav-principal">
 <a href="index.html">Inicio</a>
-<a href="catalogo.html" class="activa" aria-current="page">Productos</a>
+<a href="catalogo.html" class="activa">Tienda</a>
 <a href="ofertas.html">Ofertas</a>
 <a href="mayoristas.html">Mayoristas</a>
-<a href="historia.html">El local</a>
+<a href="historia.html">Nuestra historia</a>
 <a href="contacto.html">Contacto</a>
 </nav>
+<div class="acciones">
+<div class="social-head">
+<a class="icon-btn" data-ig href="contacto.html" target="_blank" rel="noopener" aria-label="Instagram de La Mesa del Justo" title="Instagram">📷</a>
+<a class="icon-btn" data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener" aria-label="WhatsApp de La Mesa del Justo" title="WhatsApp">💬</a>
+</div>
+<button class="icon-btn" data-abrir-carrito aria-label="Ver mi pedido" title="Mi pedido">🛒<span class="badge-contador hidden">0</span></button>
+<button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+</div>
 </div>
 </header>
-<main>
 
-<div class="contenedor">
-<p class="miga" style="margin-top:20px"><a href="catalogo.html">Volver a productos</a></p>
-<div id="ficha"><p class="cargando">Cargando producto…</p></div>
-</div>
+<section class="content-section">
+<div class="miga" style="margin-bottom:18px"><a href="catalogo.html">← Volver al catálogo</a></div>
+<div id="ficha"><div class="cargando">Cargando producto…</div></div>
+</section>
 
-</main>
 <footer>
 <div class="footer-grid">
-<div>
-<a href="index.html" class="brand">La Mesa del Justo</a>
-<p>Frutos secos, huevos, harinas y productos de almacén. Pide en línea y retira en el local.</p>
+<div class="footer-brand">
+<a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
+<p>Frutos secos, huevos y alimentos seleccionados para tu hogar o negocio, con retiro en tienda.</p>
+<div class="footer-social">
+<a data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<a data-ig href="contacto.html" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+</div>
 </div>
 <div>
-<h4>Comprar</h4>
-<a href="catalogo.html">Productos</a>
+<h4>Tienda</h4>
+<a href="catalogo.html">Catálogo</a>
 <a href="ofertas.html">Ofertas</a>
-<a href="mayoristas.html">Compras por volumen</a>
-<a href="retiro.html">Mi pedido</a>
+<a href="mayoristas.html">Venta mayorista</a>
+<a href="retiro.html">Mi pedido y retiro</a>
 </div>
 <div>
-<h4>Contacto</h4>
-<a data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener">WhatsApp</a>
-<a data-ig href="contacto.html" target="_blank" rel="noopener">Instagram</a>
-<a href="contacto.html">Escribir un mensaje</a>
+<h4>Empresa</h4>
+<a href="historia.html">Nuestra historia</a>
+<a href="contacto.html">Contacto</a>
 <a href="admin.html">Acceso administrador</a>
 </div>
 <div>
-<h4>El local</h4>
-<p><span data-cfg="direccion">Dirección por confirmar</span><br><span data-cfg="horario">Horario por confirmar</span><br><span data-cfg="telefono"></span><br><span data-cfg="email"></span></p>
+<h4>Atención</h4>
+<p><span data-cfg="horario">Lunes a sábado, 9:00 a 19:00 hrs</span><br><span data-cfg="telefono">+56 9 1234 5678</span><br><span data-cfg="email">hola@lamesadeljusto.cl</span><br><span data-cfg="direccion">Av. Los Almendros 482, Santiago</span></p>
 </div>
 </div>
-<div class="footer-bottom">© 2026 La Mesa del Justo SpA. Retiro en el local y pago al retirar.</div>
+<div class="footer-bottom">
+<span>© 2026 La Mesa del Justo SpA</span>
+<span>Retiro en tienda · Pago al retirar</span>
+</div>
 </footer>
 <script src="js/menu.js"></script>
 <script type="module">
-import { sb, esc, clp, imgSrc, carrito, agregar, config, waLink } from "./js/app.js";
+import { sb, esc, clp, imgSrc, carrito, agregar } from "./js/app.js";
 const id = parseInt(new URLSearchParams(location.search).get("id"), 10);
 const cont = document.getElementById("ficha");
 const { data: p, error } = Number.isInteger(id)
   ? await sb.from("producto").select("id_producto,nombre,descripcion,precio,precio_antes,imagen_url,disponible,categoria(nombre,slug)").eq("id_producto", id).eq("activo", true).maybeSingle()
   : { data: null, error: null };
 if (error || !p) {
-  cont.innerHTML = '<div style="padding:30px 0 60px"><h1>Producto no encontrado</h1><p>Puede que ya no esté a la venta.</p><a class="btn" href="catalogo.html">Ver productos</a></div>';
+  cont.innerHTML = '<div class="info-box"><h2>Producto no encontrado</h2><p>Puede que ya no esté publicado.</p><a class="btn" href="catalogo.html">Ir al catálogo</a></div>';
 } else {
   document.title = p.nombre + " — La Mesa del Justo";
   let cant = Math.max(1, carrito.cantidad(p.id_producto) || 1);
   cont.innerHTML = `
   <div class="ficha">
-    <img class="foto-grande" src="${esc(imgSrc(p.imagen_url))}" alt="${esc(p.nombre)}">
+    <img src="${esc(imgSrc(p.imagen_url))}" alt="${esc(p.nombre)}">
     <div>
-      ${p.categoria ? `<p class="miga"><a href="catalogo.html?cat=${encodeURIComponent(p.categoria.slug)}">${esc(p.categoria.nombre)}</a></p>` : ""}
+      <div class="cat-tag">${p.categoria ? `<a href="catalogo.html?cat=${encodeURIComponent(p.categoria.slug)}">${esc(p.categoria.nombre)}</a>` : ""}</div>
       <h1>${esc(p.nombre)}</h1>
-      <p class="estado-disp ${p.disponible ? "si" : "no"}">${p.disponible ? "Disponible" : "Agotado por ahora"}</p>
-      <div class="fila-precio"><span class="precio">${clp(p.precio)}</span>${p.precio_antes ? `<span class="precio-antes">Antes ${clp(p.precio_antes)}</span>` : ""}</div>
+      <span class="estado-disp ${p.disponible ? "si" : "no"}">${p.disponible ? "● Disponible para solicitar" : "● Agotado por ahora"}</span>
+      <div class="precio">${p.precio_antes ? `<span class="precio-antes">${clp(p.precio_antes)}</span> ` : ""}${clp(p.precio)}</div>
       <p>${esc(p.descripcion || "")}</p>
       <div class="acciones-ficha">
-        ${p.disponible ? `<div class="stepper"><button type="button" id="menos" aria-label="Quitar una unidad">–</button><span id="cant" aria-live="polite">${cant}</span><button type="button" id="mas" aria-label="Agregar una unidad">+</button></div>
-        <button class="btn" id="agregar">Agregar al pedido</button>` : `<a class="btn" id="consultar" href="contacto.html" target="_blank" rel="noopener">Preguntar por WhatsApp</a>`}
+        ${p.disponible ? `
+        <div class="stepper"><button type="button" id="menos" aria-label="Quitar una unidad">–</button><span id="cant">${cant}</span><button type="button" id="mas" aria-label="Agregar una unidad">+</button></div>
+        <button class="btn" id="agregar">Agregar al pedido</button>` : `<a class="btn btn-outline" data-wa="Hola, ¿cuándo vuelve a estar disponible ${esc(p.nombre)}?" href="contacto.html" target="_blank" rel="noopener">Consultar por WhatsApp</a>`}
       </div>
-      <p class="ayuda">Pagas en el local al retirar. Si el precio o el stock cambian, te avisamos antes de preparar el pedido.</p>
+      <p class="ayuda">Precio referencial. El monto final y la disponibilidad se confirman al preparar tu pedido. Pago al retirar en tienda.</p>
     </div>
   </div>`;
   if (p.disponible) {
@@ -103,7 +106,9 @@ if (error || !p) {
     document.getElementById("mas").onclick = () => { cant = Math.min(99, cant + 1); span.textContent = cant; };
     document.getElementById("agregar").onclick = () => { carrito.fijar(p.id_producto, cant); agregar(p.id_producto, 0, p.nombre); };
   } else {
-    document.getElementById("consultar").href = waLink(await config(), `Hola, ¿cuándo vuelven a tener ${p.nombre}?`);
+    const { config, waLink } = await import("./js/app.js");
+    const cfg = await config();
+    cont.querySelectorAll("[data-wa]").forEach(a => a.href = waLink(cfg, a.dataset.wa));
   }
 }
 </script>

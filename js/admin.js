@@ -26,12 +26,12 @@ const CONFIG_CAMPOS = [
   ["fin_ofertas", "Fin de las ofertas (AAAA-MM-DDTHH:MM:SS)"],
 ];
 
-function toast(msg, tipo = "") {
+function toast(msg, icono = "✓") {
   const t = $("toast");
-  t.textContent = msg; t.classList.toggle("error", tipo === "error");
+  t.innerHTML = `<span>${esc(icono)}</span><span>${esc(msg)}</span>`;
   t.classList.add("mostrar"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("mostrar"), 2800);
 }
-function error(msg) { toast(msg, "error"); }
+function error(msg) { toast(msg, "⚠️"); }
 
 let categorias = [], productos = [], pedidos = [];
 
@@ -99,7 +99,7 @@ function pintarInicio() {
   $("kpis").innerHTML = k.map(([t, n]) => `<div class="kpi"><span>${n}</span><small>${t}</small></div>`).join("");
   const pend = pedidos.filter(p => !["retirado", "cancelado"].includes(p.estado)).slice(0, 8);
   $("inicio-pedidos").innerHTML = pend.length ? `<div class="tabla-wrap"><table class="tabla"><tbody>${pend.map(filaPedido).join("")}</tbody></table></div>`
-    : '<p class="vacio">No hay pedidos pendientes.</p>';
+    : '<p class="vacio">No hay pedidos pendientes. 🎉</p>';
 }
 
 /* ============ Categorías ============ */
@@ -166,15 +166,15 @@ function pintarProductos() {
     (!d || (d === "si") === x.disponible) && (!p || (p === "si") === x.activo));
   $("tbody-productos").innerHTML = l.map(x => `
     <tr>
-      <td><div class="prod-celda"><img src="${esc(img(x.imagen_url))}" alt=""><div><b>${esc(x.nombre)}</b>${x.en_oferta ? ' <span class="chip oferta">Oferta</span>' : ""}${x.destacado ? ' <span class="chip">Destacado</span>' : ""}</div></div></td>
+      <td><div class="prod-celda"><img src="${esc(img(x.imagen_url))}" alt=""><div><b>${esc(x.nombre)}</b>${x.en_oferta ? ' <span class="chip oferta">Oferta</span>' : ""}${x.destacado ? ' <span class="chip">★ Destacado</span>' : ""}</div></div></td>
       <td>${esc(categorias.find(k => k.id_categoria === x.id_categoria)?.nombre || "—")}</td>
       <td>${clp(x.precio)}</td>
       <td><button class="chip ${x.disponible ? "ok" : "warn"} chip-btn" data-disp="${x.id_producto}" title="Cambiar disponibilidad">● ${x.disponible ? "Disponible" : "Agotado"}</button></td>
       <td><button class="chip ${x.activo ? "ok" : "off"} chip-btn" data-pub="${x.id_producto}" title="Publicar u ocultar">● ${x.activo ? "Publicado" : "Borrador"}</button></td>
       <td class="acciones">
-        <button class="btn-mini" data-editar="${x.id_producto}" aria-label="Editar ${esc(x.nombre)}">Editar</button>
-        <a class="btn-mini" href="producto.html?id=${x.id_producto}" target="_blank" rel="noopener" aria-label="Ver en el sitio">Ver</a>
-        <button class="btn-mini peligro" data-borrar="${x.id_producto}" aria-label="Eliminar ${esc(x.nombre)}">Eliminar</button>
+        <button class="btn-mini" data-editar="${x.id_producto}" aria-label="Editar ${esc(x.nombre)}">✏️</button>
+        <a class="btn-mini" href="producto.html?id=${x.id_producto}" target="_blank" rel="noopener" aria-label="Ver en el sitio">👁️</a>
+        <button class="btn-mini peligro" data-borrar="${x.id_producto}" aria-label="Eliminar ${esc(x.nombre)}">🗑️</button>
       </td>
     </tr>`).join("") || '<tr><td colspan="6" class="vacio">No hay productos con esos filtros.</td></tr>';
 }
@@ -307,7 +307,7 @@ async function verPedido(id) {
   const msjListo = `Hola ${p.nombre_cliente.split(" ")[0]}, tu pedido ${p.codigo} de La Mesa del Justo está listo para retirar (${p.horario_retiro}). Total: ${clp(p.total)}. ¡Te esperamos!`;
   const sig = SIGUIENTES[p.estado];
   $("detalle-pedido").innerHTML = `
-    <div class="cabecera-seccion"><div><h2>${esc(p.codigo)}</h2></div>
+    <div class="cabecera-seccion"><div><div class="kicker">Pedido</div><h2>${esc(p.codigo)}</h2></div>
     <span class="estado-pedido ${esc(p.estado)}">${ESTADOS[p.estado]}</span></div>
     <div class="grid-2 datos-pedido">
       <p><small>Cliente</small><b>${esc(p.nombre_cliente)}</b></p>
@@ -325,7 +325,7 @@ async function verPedido(id) {
     ${sig.length ? `<div class="campo"><label for="nuevo-estado">Cambiar estado a</label><select id="nuevo-estado">${sig.map(s => `<option value="${s}">${ESTADOS[s]}</option>`).join("")}</select></div>`
       : '<p class="ayuda">Este pedido está cerrado; su estado ya no puede cambiar.</p>'}
     <div class="acciones-modal">
-      <a class="btn btn-outline" href="https://wa.me/${esc(wa)}?text=${encodeURIComponent(msjListo)}" target="_blank" rel="noopener">Avisar “listo” por WhatsApp</a>
+      <a class="btn btn-outline" href="https://wa.me/${esc(wa)}?text=${encodeURIComponent(msjListo)}" target="_blank" rel="noopener">💬 Avisar “listo” por WhatsApp</a>
       <button class="btn btn-outline" id="cerrar-pedido" type="button">Cerrar</button>
       <button class="btn" id="guardar-pedido" type="button">Guardar cambios</button>
     </div>`;
@@ -360,7 +360,7 @@ function pintarMensajes() {
     <div class="tarjeta mensaje ${m.atendido ? "atendido" : ""}">
       <div class="cabecera-seccion"><div><span class="chip ${m.tipo === "mayorista" ? "oferta" : ""}">${m.tipo === "mayorista" ? "Cotización mayorista" : "Contacto"}</span>
       <b>${esc(m.negocio || m.nombre)}</b> <small>${fecha(m.fecha_creacion)}</small></div>
-      <button class="btn-mini" data-atender="${m.id_mensaje}">${m.atendido ? "Marcar pendiente" : "Marcar atendido"}</button></div>
+      <button class="btn-mini" data-atender="${m.id_mensaje}">${m.atendido ? "Marcar pendiente" : "Marcar atendido ✓"}</button></div>
       <p>${esc(m.mensaje)}</p>
       <small>${[m.whatsapp && "WhatsApp: " + esc(m.whatsapp), m.email && "Correo: " + esc(m.email), m.rubro && esc(m.rubro), m.volumen && "Volumen: " + esc(m.volumen)].filter(Boolean).join(" · ")}</small>
     </div>`).join("") || '<p class="vacio">No hay mensajes.</p>';

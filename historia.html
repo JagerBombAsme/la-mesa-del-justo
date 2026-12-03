@@ -3,92 +3,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>El local — La Mesa del Justo</title>
-<meta name="description" content="Qué vendemos en el local, dónde estamos y cómo retirar tu pedido.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<title>Nuestra historia — La Mesa del Justo</title>
+<meta name="description" content="Conoce cómo nació La Mesa del Justo y cómo seleccionamos nuestros productos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 
 </head>
 <body>
 <header>
-<div class="letrero">
 <div class="header-inner">
-<a href="index.html" class="brand">La Mesa del Justo<small>Alimentos saludables</small></a>
-<div class="acciones">
-<a class="enlace-red" data-ig href="contacto.html" target="_blank" rel="noopener">Instagram</a>
-<a class="enlace-red" data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener">WhatsApp</a>
-<button class="boton-carrito" data-abrir-carrito aria-label="Ver mi pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><span>Mi pedido</span><span class="badge-contador hidden">0</span></button>
-<button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-principal">Menú</button>
-</div>
-</div>
-</div>
-<div class="toldo">
-<nav class="nav-principal" id="nav-principal" aria-label="Secciones">
+<a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
+<nav class="nav-principal" id="nav-principal">
 <a href="index.html">Inicio</a>
-<a href="catalogo.html">Productos</a>
+<a href="catalogo.html">Tienda</a>
 <a href="ofertas.html">Ofertas</a>
 <a href="mayoristas.html">Mayoristas</a>
-<a href="historia.html" class="activa" aria-current="page">El local</a>
+<a href="historia.html" class="activa">Nuestra historia</a>
 <a href="contacto.html">Contacto</a>
 </nav>
+<div class="acciones">
+<div class="social-head">
+<a class="icon-btn" data-ig href="contacto.html" target="_blank" rel="noopener" aria-label="Instagram de La Mesa del Justo" title="Instagram">📷</a>
+<a class="icon-btn" data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener" aria-label="WhatsApp de La Mesa del Justo" title="WhatsApp">💬</a>
+</div>
+<button class="icon-btn" data-abrir-carrito aria-label="Ver mi pedido" title="Mi pedido">🛒<span class="badge-contador hidden">0</span></button>
+<button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+</div>
 </div>
 </header>
-<main>
 
-<section class="page-banner"><div class="contenedor">
-<h1>El local</h1>
-<p>Un almacén de alimentos saludables: frutos secos, huevos, harinas y productos a granel.</p>
-</div></section>
-<div class="contenedor" style="padding-bottom:60px">
-<div class="galeria">
-<img src="imagenes/frutos-secos.jpg" alt="Estantes del local con frascos de frutos secos y bolsas de productos a granel">
-<img src="imagenes/productos.jpg" alt="Letrero del local con la lista de productos: frutos secos, semillas, harinas, legumbres, aliños y más">
-</div>
-<div class="dos-columnas" style="padding-top:10px">
-<div>
-<h2>Qué vendemos</h2>
-<p>Frutos secos, semillas, harinas, legumbres, aliños, infusiones, cereales, huevos, frutas deshidratadas, aceitunas, confitería, miel y maní.</p>
-<p>En la tienda en línea publicamos una parte de los productos. Si buscas algo más, pregúntanos.</p>
-</div>
-<div>
-<h2>Dónde y cuándo</h2>
-<dl class="datos">
-<dt>Dirección</dt><dd data-cfg="direccion">Por confirmar</dd>
-<dt>Horario</dt><dd data-cfg="horario">Por confirmar</dd>
-<dt>Retiro de pedidos</dt><dd>En el horario que elijas al confirmar. Pagas al retirar.</dd>
-</dl>
-<a class="btn" href="catalogo.html" style="margin-top:18px">Ver productos</a>
-</div>
-</div>
+
+<section class="page-banner">
+<div class="miga">Inicio / Nuestra historia</div>
+<h1>Alimentos de mesa, elegidos con cuidado</h1>
+<p>Una tienda de barrio que creció cuidando la calidad y el trato cercano con cada cliente.</p>
+</section>
+
+<section class="content-section">
+<div class="info-box">
+<h2>Cómo empezamos</h2>
+<p>La Mesa del Justo nació de una idea simple: que comer bien no debería ser complicado ni caro. Empezamos pesando frutos secos a mano en un mesón de feria, y hoy seguimos eligiendo cada producto con el mismo criterio del primer día.</p>
+<p>Trabajamos directo con productores locales para ofrecer frutos secos, huevos y harinas frescos, con retiro en tienda para que tu pedido esté listo cuando tú lo necesites.</p>
 </div>
 
-</main>
+<div class="valores-grid">
+<div class="valor">
+<span class="icono">🌱</span>
+<h3>Selección honesta</h3>
+<p>Revisamos cada lote antes de ponerlo en el mesón: nada llega a tu pedido sin pasar por esa revisión.</p>
+</div>
+<div class="valor">
+<span class="icono">🤝</span>
+<h3>Cercanía con productores</h3>
+<p>Compramos directo a productores familiares, pagando precios justos por su trabajo.</p>
+</div>
+<div class="valor">
+<span class="icono">⏱️</span>
+<h3>Retiro sin esperas</h3>
+<p>Tu pedido se prepara antes de que llegues, para que el retiro tome minutos.</p>
+</div>
+</div>
+
+<h2 style="margin-top:56px">Nuestro camino</h2>
+<div class="timeline">
+<div class="hito">
+<div class="anio">2019</div>
+<h3>Un mesón en la feria</h3>
+<p>Empezamos vendiendo frutos secos a granel en la feria del barrio, pesando cada bolsa a mano.</p>
+</div>
+<div class="hito">
+<div class="anio">2021</div>
+<h3>Primer local</h3>
+<p>Abrimos nuestra primera tienda y sumamos huevos frescos y harinas al catálogo.</p>
+</div>
+<div class="hito">
+<div class="anio">2023</div>
+<h3>Venta mayorista</h3>
+<p>Empezamos a abastecer a cafeterías y almacenes del barrio con formatos por volumen.</p>
+</div>
+<div class="hito">
+<div class="anio">2026</div>
+<h3>Compra online y retiro en tienda</h3>
+<p>Lanzamos el pedido online con retiro programado, para ahorrarte tiempo en cada compra.</p>
+</div>
+</div>
+</section>
+
+<section class="section" style="padding-top:0">
+<div class="franja">
+<div>
+<h2>¿Quieres conocer nuestros productos?</h2>
+<p>Revisa el catálogo completo o escríbenos si tienes dudas sobre algún producto.</p>
+</div>
+<a class="btn" href="catalogo.html">Ver catálogo</a>
+</div>
+</section>
+
+
 <footer>
 <div class="footer-grid">
-<div>
-<a href="index.html" class="brand">La Mesa del Justo</a>
-<p>Frutos secos, huevos, harinas y productos de almacén. Pide en línea y retira en el local.</p>
+<div class="footer-brand">
+<a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
+<p>Frutos secos, huevos y alimentos seleccionados para tu hogar o negocio, con retiro en tienda.</p>
+<div class="footer-social">
+<a data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<a data-ig href="contacto.html" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+</div>
 </div>
 <div>
-<h4>Comprar</h4>
-<a href="catalogo.html">Productos</a>
+<h4>Tienda</h4>
+<a href="catalogo.html">Catálogo</a>
 <a href="ofertas.html">Ofertas</a>
-<a href="mayoristas.html">Compras por volumen</a>
-<a href="retiro.html">Mi pedido</a>
+<a href="mayoristas.html">Venta mayorista</a>
+<a href="retiro.html">Mi pedido y retiro</a>
 </div>
 <div>
-<h4>Contacto</h4>
-<a data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener">WhatsApp</a>
-<a data-ig href="contacto.html" target="_blank" rel="noopener">Instagram</a>
-<a href="contacto.html">Escribir un mensaje</a>
+<h4>Empresa</h4>
+<a href="historia.html">Nuestra historia</a>
+<a href="contacto.html">Contacto</a>
 <a href="admin.html">Acceso administrador</a>
 </div>
 <div>
-<h4>El local</h4>
-<p><span data-cfg="direccion">Dirección por confirmar</span><br><span data-cfg="horario">Horario por confirmar</span><br><span data-cfg="telefono"></span><br><span data-cfg="email"></span></p>
+<h4>Atención</h4>
+<p><span data-cfg="horario">Lunes a sábado, 9:00 a 19:00 hrs</span><br><span data-cfg="telefono">+56 9 1234 5678</span><br><span data-cfg="email">hola@lamesadeljusto.cl</span><br><span data-cfg="direccion">Av. Los Almendros 482, Santiago</span></p>
 </div>
 </div>
-<div class="footer-bottom">© 2026 La Mesa del Justo SpA. Retiro en el local y pago al retirar.</div>
+<div class="footer-bottom">
+<span>© 2026 La Mesa del Justo SpA</span>
+<span>Retiro en tienda · Pago al retirar</span>
+</div>
 </footer>
 <script src="js/menu.js"></script>
 <script type="module">

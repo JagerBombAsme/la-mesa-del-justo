@@ -12,10 +12,10 @@ export function esc(v) {
 export function clp(v) {
   return "$" + Math.round(Number(v) || 0).toLocaleString("es-CL");
 }
-export function toast(mensaje) {
+export function toast(mensaje, icono = "✓") {
   let t = document.getElementById("toast");
-  if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
-  t.textContent = mensaje;
+  if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; document.body.appendChild(t); }
+  t.innerHTML = `<span>${esc(icono)}</span><span>${esc(mensaje)}</span>`;
   t.classList.add("mostrar");
   clearTimeout(t._t);
   t._t = setTimeout(() => t.classList.remove("mostrar"), 2600);
@@ -30,44 +30,6 @@ export const ESTADOS = {
 };
 export function imgSrc(url) {
   return url && /^(https:\/\/|imagenes\/)/.test(url) ? url : "imagenes/productos.jpg";
-}
-
-/* ---------- tarjeta de producto (catálogo, inicio y ofertas) ---------- */
-export function tarjetaProducto(p, { categoria = "", cantidad = 0, oferta = false } = {}) {
-  const url = `producto.html?id=${p.id_producto}`;
-  let accion;
-  if (!p.disponible) accion = `<button type="button" class="btn btn-sm btn-bloque" disabled>Agotado</button>`;
-  else if (cantidad > 0) accion = `
-    <div class="stepper">
-      <button type="button" data-id="${p.id_producto}" data-acc="menos" aria-label="Quitar una unidad de ${esc(p.nombre)}">–</button>
-      <span aria-live="polite">${cantidad}</span>
-      <button type="button" data-id="${p.id_producto}" data-acc="mas" aria-label="Agregar una unidad de ${esc(p.nombre)}">+</button>
-    </div>
-    <button type="button" class="btn btn-sm btn-outline" data-acc="ver-carrito">Ver pedido</button>`;
-  else accion = `<button type="button" class="btn btn-sm btn-bloque" data-id="${p.id_producto}" data-acc="agregar">Agregar al pedido</button>`;
-  return `
-  <article class="producto-card${p.disponible ? "" : " agotado"}">
-    <a class="foto" href="${url}" tabindex="-1" aria-hidden="true"><img src="${esc(imgSrc(p.imagen_url))}" alt="" loading="lazy">${p.disponible ? "" : '<span class="agotado-sello">Agotado</span>'}</a>
-    ${oferta ? `<span class="oferta-etiqueta">${esc(p.etiqueta_oferta || "Oferta")}</span>` : `<div class="cat-tag">${esc(categoria)}</div>`}
-    <h3><a href="${url}">${esc(p.nombre)}</a></h3>
-    <p class="desc">${esc(p.descripcion || "")}</p>
-    <div class="fila-precio"><span class="precio">${clp(p.precio)}</span>${p.precio_antes ? `<span class="precio-antes">Antes ${clp(p.precio_antes)}</span>` : ""}</div>
-    <div class="fila-agregar">${accion}</div>
-  </article>`;
-}
-
-/* Maneja los botones de las tarjetas dentro de un contenedor */
-export function activarTarjetas(contenedor, productos, alCambiar) {
-  contenedor.addEventListener("click", e => {
-    const b = e.target.closest("button[data-acc]");
-    if (!b) return;
-    if (b.dataset.acc === "ver-carrito") { window.abrirCarrito?.(); return; }
-    const id = b.dataset.id, p = productos().find(x => String(x.id_producto) === id);
-    if (b.dataset.acc === "agregar") agregar(id, 1, p?.nombre);
-    if (b.dataset.acc === "mas") carrito.sumar(id, 1);
-    if (b.dataset.acc === "menos") carrito.sumar(id, -1);
-    alCambiar();
-  });
 }
 
 /* ---------- carrito (localStorage: { idProducto: cantidad }) ---------- */
@@ -161,13 +123,13 @@ function montarCarrito() {
   <div class="overlay-carrito" id="overlay-carrito"></div>
   <aside class="carrito-flotante" id="carrito-flotante" aria-label="Carrito de compra" aria-hidden="true">
     <div class="carrito-cabecera">
-      <h2 style="margin:0;font-size:2rem">Mi pedido</h2>
-      <button class="carrito-cerrar" id="cerrar-carrito" aria-label="Cerrar mi pedido">Cerrar</button>
+      <h3 style="margin:0">Tu pedido</h3>
+      <button class="carrito-cerrar" id="cerrar-carrito" aria-label="Cerrar carrito">✕</button>
     </div>
     <div class="carrito-items" id="carrito-items"></div>
     <div class="carrito-pie">
-      <div class="carrito-total"><span>Total</span><span id="carrito-total">$0</span></div>
-      <a class="btn btn-bloque" id="ir-retiro" href="retiro.html">Continuar con el pedido</a>
+      <div class="carrito-total"><span>Total referencial</span><span id="carrito-total">$0</span></div>
+      <a class="btn btn-bloque" id="ir-retiro" href="retiro.html">Continuar al retiro</a>
     </div>
   </aside>`);
   const el = document.getElementById("carrito-flotante"), ov = document.getElementById("overlay-carrito");
@@ -194,7 +156,7 @@ export async function pintarCarrito() {
   if (!cont) return;
   const ir = document.getElementById("ir-retiro");
   if (!carrito.unidades()) {
-    cont.innerHTML = '<div class="carrito-vacio">Tu pedido está vacío. Agrega productos desde el catálogo.</div>';
+    cont.innerHTML = '<div class="carrito-vacio">Aún no agregas productos.<br>Explora el catálogo y arma tu pedido.</div>';
     document.getElementById("carrito-total").textContent = "$0";
     ir.classList.add("deshabilitado"); ir.setAttribute("aria-disabled", "true");
     return;
@@ -232,7 +194,7 @@ function actualizarBadge() {
 
 export function agregar(id, cant = 1, nombre = "Producto") {
   carrito.sumar(id, cant);
-  toast(`Agregaste ${nombre || "el producto"} a tu pedido`);
+  toast(`${nombre} agregado a tu pedido`);
   document.querySelectorAll(".badge-contador").forEach(b => {
     b.classList.add("pulso"); setTimeout(() => b.classList.remove("pulso"), 350);
   });
