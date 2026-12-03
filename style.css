@@ -571,6 +571,6 @@ footer{
 .consulta-box form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
 @media(max-width:700px){.consulta-box form{grid-template-columns:1fr}}
 .social-head{display:flex;gap:6px}
-@media(max-width:520px){.social-head{display:none}}
+@media(max-width:1180px){.social-head{display:none}}
 .filtro-check{display:flex;gap:8px;align-items:center;font-size:14.5px;cursor:pointer}
 .filtro-check input{width:auto}
