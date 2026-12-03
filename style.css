@@ -256,7 +256,7 @@ select{cursor:pointer}
   min-height:560px;border-radius:var(--radio-l);overflow:hidden;
   background:
     linear-gradient(100deg,rgba(20,30,20,.72) 5%,rgba(20,30,20,.15) 65%),
-    url("imagenes/hero-frutos-secos.png") center/cover;
+    url("imagenes/hero-frutos-secos.jpg") center/cover;
   display:flex;align-items:center;position:relative;
 }
 .hero-content{padding:60px;max-width:600px;color:#fff;display:flex;flex-direction:column;gap:22px}
@@ -296,7 +296,7 @@ select{cursor:pointer}
   width:min(1200px,92%);margin:36px auto;padding:64px clamp(28px,5vw,60px);
   border-radius:var(--radio-l);color:#fff;
   background:linear-gradient(100deg,rgba(20,30,20,.72),rgba(20,30,20,.25)),
-    url("imagenes/hero-frutos-secos.png") center/cover;
+    url("imagenes/hero-frutos-secos.jpg") center/cover;
 }
 .page-banner .miga{
   font-size:13px;font-weight:600;color:rgba(255,255,255,.75);margin-bottom:14px;
@@ -543,3 +543,34 @@ footer{
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.001ms!important;transition-duration:.001ms!important}
 }
+
+/* ===== Ampliaciones: conexión a base de datos, ficha, estados ===== */
+.estado-disp{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;margin:4px 0 8px}
+.estado-disp.si{background:var(--verde-check-bg);color:#3f6b3a}
+.estado-disp.no{background:var(--rojo-100);color:var(--rojo-600)}
+.producto-card.agotado img{filter:grayscale(.85);opacity:.7}
+.producto-card a.ver{font-size:13.5px;font-weight:700;color:var(--dorado-700)}
+.producto-card a.ver:hover{text-decoration:underline}
+.stepper-sm{transform:scale(.85);transform-origin:left center;margin-top:4px}
+.btn.deshabilitado{opacity:.5;pointer-events:none}
+.ficha{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.ficha img{width:100%;border-radius:var(--radio-l);aspect-ratio:1/1;object-fit:cover;box-shadow:var(--sombra)}
+.ficha .precio{font-family:"Fraunces",Georgia,serif;font-size:2rem;color:var(--verde-950);margin:8px 0 14px}
+.ficha .acciones-ficha{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0}
+@media(max-width:800px){.ficha{grid-template-columns:1fr}}
+.cargando{padding:40px;text-align:center;color:var(--texto-600)}
+.aviso{background:var(--crema-200);border:1px solid var(--borde);border-radius:var(--radio-m);padding:14px 18px;margin:0 0 18px;color:var(--texto-900)}
+.aviso.error{background:var(--rojo-100);border-color:#e7b9ac;color:var(--rojo-600)}
+.estado-pedido{display:inline-block;padding:6px 16px;border-radius:999px;font-weight:700;background:var(--crema-200);color:var(--verde-950)}
+.estado-pedido.recibido{background:#eef3fb;color:#2f4f86}
+.estado-pedido.confirmado,.estado-pedido.preparando{background:#fdf3dc;color:#8a5a12}
+.estado-pedido.listo_para_retirar{background:var(--verde-check-bg);color:#3f6b3a}
+.estado-pedido.retirado{background:#e6efe3;color:#2b5a27}
+.estado-pedido.cancelado{background:var(--rojo-100);color:var(--rojo-600)}
+.consulta-box{margin-top:26px}
+.consulta-box form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+@media(max-width:700px){.consulta-box form{grid-template-columns:1fr}}
+.social-head{display:flex;gap:6px}
+@media(max-width:520px){.social-head{display:none}}
+.filtro-check{display:flex;gap:8px;align-items:center;font-size:14.5px;cursor:pointer}
+.filtro-check input{width:auto}

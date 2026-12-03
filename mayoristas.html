@@ -4,13 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Venta mayorista — La Mesa del Justo</title>
-<meta name="description" content="Formatos por volumen para almacenes, cafeterías y negocios. Solicita tu cotización.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Formatos por volumen para almacenes, cafeterías y negocios.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+
 </head>
 <body>
-
 <header>
 <div class="header-inner">
 <a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
@@ -23,7 +22,11 @@
 <a href="contacto.html">Contacto</a>
 </nav>
 <div class="acciones">
-<a href="retiro.html" class="icon-btn" title="Mi pedido" aria-label="Mi pedido">🛒</a>
+<div class="social-head">
+<a class="icon-btn" data-ig href="contacto.html" target="_blank" rel="noopener" aria-label="Instagram de La Mesa del Justo" title="Instagram">📷</a>
+<a class="icon-btn" data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener" aria-label="WhatsApp de La Mesa del Justo" title="WhatsApp">💬</a>
+</div>
+<button class="icon-btn" data-abrir-carrito aria-label="Ver mi pedido" title="Mi pedido">🛒<span class="badge-contador hidden">0</span></button>
 <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
 </div>
 </div>
@@ -39,113 +42,80 @@
 <div class="valores-grid" style="margin-bottom:34px">
 <div class="valor"><span class="icono">📦</span><h3>Formatos flexibles</h3><p>Desde 5 kg hasta pallets completos, según tu negocio.</p></div>
 <div class="valor"><span class="icono">💰</span><h3>Precios por volumen</h3><p>Escala de descuentos según la cantidad solicitada.</p></div>
-<div class="valor"><span class="icono">🤝</span><h3>Atención dedicada</h3><p>Un ejecutivo te contacta para cerrar el pedido.</p></div>
+<div class="valor"><span class="icono">🤝</span><h3>Atención dedicada</h3><p>Te contactamos para cerrar el pedido.</p></div>
 </div>
 
 <div class="info-box">
 <h2>Solicita tu cotización</h2>
 <p>Cuéntanos qué necesitas y te responderemos con precios y disponibilidad en menos de 24 horas hábiles.</p>
-
 <form id="form-mayoristas" novalidate>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 20px" class="grid-form">
-<div class="campo" id="campo-empresa">
-<label for="empresa">Nombre del negocio</label>
-<input id="empresa" placeholder="Ej: Almacén Los Aromos">
-<span class="error-msg">Ingresa el nombre de tu negocio.</span>
+<div class="campo" id="campo-empresa"><label for="empresa">Nombre del negocio</label><input id="empresa" placeholder="Ej: Almacén Los Aromos" maxlength="150"><span class="error-msg">Ingresa el nombre de tu negocio.</span></div>
+<div class="campo" id="campo-contacto-mayor"><label for="contacto-mayor">WhatsApp o correo</label><input id="contacto-mayor" placeholder="+56 9 1234 5678 o correo@negocio.cl" maxlength="150"><span class="error-msg">Ingresa un teléfono o correo válido.</span></div>
 </div>
-<div class="campo" id="campo-contacto-mayor">
-<label for="contacto-mayor">WhatsApp o correo</label>
-<input id="contacto-mayor" placeholder="+56 9 1234 5678 o correo@negocio.cl">
-<span class="error-msg">Ingresa un teléfono o correo válido.</span>
-</div>
-</div>
-
-<div class="campo">
-<label for="rubro">Tipo de negocio</label>
-<select id="rubro">
-<option>Almacén / minimarket</option>
-<option>Cafetería o restaurante</option>
-<option>Panadería o pastelería</option>
-<option>Distribuidor</option>
-<option>Otro</option>
-</select>
-</div>
-
-<div class="campo">
-<label for="volumen">Volumen mensual estimado</label>
-<select id="volumen">
-<option>Menos de 50 kg</option>
-<option>50 – 200 kg</option>
-<option>200 – 500 kg</option>
-<option>Más de 500 kg</option>
-</select>
-</div>
-
-<div class="campo" id="campo-detalle-mayor">
-<label for="detalle-mayor">Productos que te interesan</label>
-<textarea id="detalle-mayor" placeholder="Ej: frutos secos a granel, huevos de campo, harinas..."></textarea>
-<span class="error-msg">Cuéntanos qué productos necesitas.</span>
-</div>
-
+<div class="campo"><label for="rubro">Tipo de negocio</label><select id="rubro"><option>Almacén / minimarket</option><option>Cafetería o restaurante</option><option>Panadería o pastelería</option><option>Distribuidor</option><option>Otro</option></select></div>
+<div class="campo"><label for="volumen">Volumen mensual estimado</label><select id="volumen"><option>Menos de 50 kg</option><option>50 – 200 kg</option><option>200 – 500 kg</option><option>Más de 500 kg</option></select></div>
+<div class="campo" id="campo-detalle-mayor"><label for="detalle-mayor">Productos que te interesan</label><textarea id="detalle-mayor" maxlength="1000" placeholder="Ej: frutos secos a granel, huevos de campo, harinas..."></textarea><span class="error-msg">Cuéntanos qué productos necesitas.</span></div>
+<div id="error-mayor"></div>
 <button type="submit" class="btn btn-verde btn-bloque" id="btn-cotizar">Solicitar cotización</button>
-
-<div class="confirmacion-envio" id="confirmacion-mayor">
-<span class="icono">✓</span>
-<span>Solicitud recibida. Un ejecutivo mayorista te contactará dentro de 24 horas hábiles con tu cotización.</span>
-</div>
+<div class="confirmacion-envio" id="confirmacion-mayor"><span class="icono">✓</span><span>Solicitud recibida. Te contactaremos dentro de 24 horas hábiles con tu cotización.</span></div>
 </form>
 </div>
 </section>
+<style>@media(max-width:700px){.grid-form{grid-template-columns:1fr!important}}</style>
 
 <footer>
 <div class="footer-grid">
 <div class="footer-brand">
 <a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
-<p>Frutos secos, huevos y alimentos seleccionados para tu hogar o negocio, con retiro en tienda el mismo día.</p>
-<div class="footer-social"><a href="#" aria-label="WhatsApp">💬</a><a href="#" aria-label="Instagram">📷</a></div>
+<p>Frutos secos, huevos y alimentos seleccionados para tu hogar o negocio, con retiro en tienda.</p>
+<div class="footer-social">
+<a data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<a data-ig href="contacto.html" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
 </div>
-<div><h4>Tienda</h4><a href="catalogo.html">Catálogo</a><a href="ofertas.html">Ofertas</a><a href="mayoristas.html">Venta mayorista</a><a href="retiro.html">Retiro en tienda</a></div>
-<div><h4>Empresa</h4><a href="historia.html">Nuestra historia</a><a href="contacto.html">Contacto</a></div>
-<div><h4>Atención</h4><p>Lun a sáb, 9:00–19:00<br>+56 9 1234 5678<br>hola@lamesadeljusto.cl</p></div>
 </div>
-<div class="footer-bottom"><span>© 2026 La Mesa del Justo. Sitio de demostración.</span><span>Retiro en tienda · Sin envíos</span></div>
+<div>
+<h4>Tienda</h4>
+<a href="catalogo.html">Catálogo</a>
+<a href="ofertas.html">Ofertas</a>
+<a href="mayoristas.html">Venta mayorista</a>
+<a href="retiro.html">Mi pedido y retiro</a>
+</div>
+<div>
+<h4>Empresa</h4>
+<a href="historia.html">Nuestra historia</a>
+<a href="contacto.html">Contacto</a>
+<a href="admin.html">Acceso administrador</a>
+</div>
+<div>
+<h4>Atención</h4>
+<p><span data-cfg="horario">Lunes a sábado, 9:00 a 19:00 hrs</span><br><span data-cfg="telefono">+56 9 1234 5678</span><br><span data-cfg="email">hola@lamesadeljusto.cl</span><br><span data-cfg="direccion">Av. Los Almendros 482, Santiago</span></p>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 La Mesa del Justo SpA</span>
+<span>Retiro en tienda · Pago al retirar</span>
+</div>
 </footer>
-
-<script src="site.js"></script>
-<script>
-function validar(id, condicion){
-  const campo = document.getElementById("campo-"+id);
-  campo.classList.toggle("con-error", !condicion);
-  return condicion;
-}
-
-document.getElementById("form-mayoristas").addEventListener("submit", function(e){
+<script src="js/menu.js"></script>
+<script type="module">
+import { sb } from "./js/app.js";
+const $ = id => document.getElementById(id);
+const v = (id, c) => { $("campo-" + id).classList.toggle("con-error", !c); return c; };
+$("form-mayoristas").addEventListener("submit", async e => {
   e.preventDefault();
-  const form = e.target;
-  const empresa = document.getElementById("empresa").value.trim();
-  const contacto = document.getElementById("contacto-mayor").value.trim();
-  const detalle = document.getElementById("detalle-mayor").value.trim();
-
-  const contactoValido = /^[+\d][\d\s]{7,}$/.test(contacto) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contacto);
-
-  const ok1 = validar("empresa", empresa.length>1);
-  const ok2 = validar("contacto-mayor", contactoValido);
-  const ok3 = validar("detalle-mayor", detalle.length>3);
-  if(!ok1 || !ok2 || !ok3) return;
-
-  const boton = document.getElementById("btn-cotizar");
-  boton.setAttribute("data-cargando","true");
-  boton.disabled = true;
-
-  setTimeout(()=>{
-    boton.removeAttribute("data-cargando");
-    boton.disabled = false;
-    document.getElementById("confirmacion-mayor").classList.add("mostrar");
-    form.reset();
-  }, 1100);
+  const empresa = $("empresa").value.trim(), contacto = $("contacto-mayor").value.trim(), detalle = $("detalle-mayor").value.trim();
+  const esTel = /^\+?[0-9 ]{8,16}$/.test(contacto), esMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contacto);
+  const ok = [v("empresa", empresa.length > 1), v("contacto-mayor", esTel || esMail), v("detalle-mayor", detalle.length > 3)].every(Boolean);
+  if (!ok) return;
+  const b = $("btn-cotizar"); b.disabled = true; b.setAttribute("data-cargando", "true"); $("error-mayor").innerHTML = "";
+  const { error } = await sb.from("mensaje_contacto").insert({
+    tipo: "mayorista", nombre: empresa, negocio: empresa, whatsapp: esTel ? contacto : null, email: esMail ? contacto : null,
+    rubro: $("rubro").value, volumen: $("volumen").value, mensaje: detalle });
+  b.disabled = false; b.removeAttribute("data-cargando");
+  if (error) { $("error-mayor").innerHTML = '<div class="aviso error">No pudimos enviar tu solicitud. Intenta nuevamente o escríbenos por WhatsApp.</div>'; return; }
+  $("confirmacion-mayor").classList.add("mostrar"); e.target.reset();
 });
 </script>
-
-<style>@media(max-width:700px){.grid-form{grid-template-columns:1fr!important}}</style>
 </body>
 </html>

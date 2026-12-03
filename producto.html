@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Producto — La Mesa del Justo</title>
+<meta name="description" content="Detalle del producto, precio y disponibilidad.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header>
+<div class="header-inner">
+<a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
+<nav class="nav-principal" id="nav-principal">
+<a href="index.html">Inicio</a>
+<a href="catalogo.html" class="activa">Tienda</a>
+<a href="ofertas.html">Ofertas</a>
+<a href="mayoristas.html">Mayoristas</a>
+<a href="historia.html">Nuestra historia</a>
+<a href="contacto.html">Contacto</a>
+</nav>
+<div class="acciones">
+<div class="social-head">
+<a class="icon-btn" data-ig href="contacto.html" target="_blank" rel="noopener" aria-label="Instagram de La Mesa del Justo" title="Instagram">📷</a>
+<a class="icon-btn" data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener" aria-label="WhatsApp de La Mesa del Justo" title="WhatsApp">💬</a>
+</div>
+<button class="icon-btn" data-abrir-carrito aria-label="Ver mi pedido" title="Mi pedido">🛒<span class="badge-contador hidden">0</span></button>
+<button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+</div>
+</div>
+</header>
+
+<section class="content-section">
+<div class="miga" style="margin-bottom:18px"><a href="catalogo.html">← Volver al catálogo</a></div>
+<div id="ficha"><div class="cargando">Cargando producto…</div></div>
+</section>
+
+<footer>
+<div class="footer-grid">
+<div class="footer-brand">
+<a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
+<p>Frutos secos, huevos y alimentos seleccionados para tu hogar o negocio, con retiro en tienda.</p>
+<div class="footer-social">
+<a data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<a data-ig href="contacto.html" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+</div>
+</div>
+<div>
+<h4>Tienda</h4>
+<a href="catalogo.html">Catálogo</a>
+<a href="ofertas.html">Ofertas</a>
+<a href="mayoristas.html">Venta mayorista</a>
+<a href="retiro.html">Mi pedido y retiro</a>
+</div>
+<div>
+<h4>Empresa</h4>
+<a href="historia.html">Nuestra historia</a>
+<a href="contacto.html">Contacto</a>
+<a href="admin.html">Acceso administrador</a>
+</div>
+<div>
+<h4>Atención</h4>
+<p><span data-cfg="horario">Lunes a sábado, 9:00 a 19:00 hrs</span><br><span data-cfg="telefono">+56 9 1234 5678</span><br><span data-cfg="email">hola@lamesadeljusto.cl</span><br><span data-cfg="direccion">Av. Los Almendros 482, Santiago</span></p>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 La Mesa del Justo SpA</span>
+<span>Retiro en tienda · Pago al retirar</span>
+</div>
+</footer>
+<script src="js/menu.js"></script>
+<script type="module">
+import { sb, esc, clp, imgSrc, carrito, agregar } from "./js/app.js";
+const id = parseInt(new URLSearchParams(location.search).get("id"), 10);
+const cont = document.getElementById("ficha");
+const { data: p, error } = Number.isInteger(id)
+  ? await sb.from("producto").select("id_producto,nombre,descripcion,precio,precio_antes,imagen_url,disponible,categoria(nombre,slug)").eq("id_producto", id).eq("activo", true).maybeSingle()
+  : { data: null, error: null };
+if (error || !p) {
+  cont.innerHTML = '<div class="info-box"><h2>Producto no encontrado</h2><p>Puede que ya no esté publicado.</p><a class="btn" href="catalogo.html">Ir al catálogo</a></div>';
+} else {
+  document.title = p.nombre + " — La Mesa del Justo";
+  let cant = Math.max(1, carrito.cantidad(p.id_producto) || 1);
+  cont.innerHTML = `
+  <div class="ficha">
+    <img src="${esc(imgSrc(p.imagen_url))}" alt="${esc(p.nombre)}">
+    <div>
+      <div class="cat-tag">${p.categoria ? `<a href="catalogo.html?cat=${encodeURIComponent(p.categoria.slug)}">${esc(p.categoria.nombre)}</a>` : ""}</div>
+      <h1>${esc(p.nombre)}</h1>
+      <span class="estado-disp ${p.disponible ? "si" : "no"}">${p.disponible ? "● Disponible para solicitar" : "● Agotado por ahora"}</span>
+      <div class="precio">${p.precio_antes ? `<span class="precio-antes">${clp(p.precio_antes)}</span> ` : ""}${clp(p.precio)}</div>
+      <p>${esc(p.descripcion || "")}</p>
+      <div class="acciones-ficha">
+        ${p.disponible ? `
+        <div class="stepper"><button type="button" id="menos" aria-label="Quitar una unidad">–</button><span id="cant">${cant}</span><button type="button" id="mas" aria-label="Agregar una unidad">+</button></div>
+        <button class="btn" id="agregar">Agregar al pedido</button>` : `<a class="btn btn-outline" data-wa="Hola, ¿cuándo vuelve a estar disponible ${esc(p.nombre)}?" href="contacto.html" target="_blank" rel="noopener">Consultar por WhatsApp</a>`}
+      </div>
+      <p class="ayuda">Precio referencial. El monto final y la disponibilidad se confirman al preparar tu pedido. Pago al retirar en tienda.</p>
+    </div>
+  </div>`;
+  if (p.disponible) {
+    const span = document.getElementById("cant");
+    document.getElementById("menos").onclick = () => { cant = Math.max(1, cant - 1); span.textContent = cant; };
+    document.getElementById("mas").onclick = () => { cant = Math.min(99, cant + 1); span.textContent = cant; };
+    document.getElementById("agregar").onclick = () => { carrito.fijar(p.id_producto, cant); agregar(p.id_producto, 0, p.nombre); };
+  } else {
+    const { config, waLink } = await import("./js/app.js");
+    const cfg = await config();
+    cont.querySelectorAll("[data-wa]").forEach(a => a.href = waLink(cfg, a.dataset.wa));
+  }
+}
+</script>
+</body>
+</html>

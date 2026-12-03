@@ -4,13 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contacto — La Mesa del Justo</title>
-<meta name="description" content="Escríbenos por WhatsApp, correo o el formulario de contacto. Estamos disponibles para ayudarte.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Escríbenos por WhatsApp, Instagram o con el formulario de contacto.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+
 </head>
 <body>
-
 <header>
 <div class="header-inner">
 <a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
@@ -23,7 +22,11 @@
 <a href="contacto.html" class="activa">Contacto</a>
 </nav>
 <div class="acciones">
-<a href="retiro.html" class="icon-btn" title="Mi pedido" aria-label="Mi pedido">🛒</a>
+<div class="social-head">
+<a class="icon-btn" data-ig href="contacto.html" target="_blank" rel="noopener" aria-label="Instagram de La Mesa del Justo" title="Instagram">📷</a>
+<a class="icon-btn" data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener" aria-label="WhatsApp de La Mesa del Justo" title="WhatsApp">💬</a>
+</div>
+<button class="icon-btn" data-abrir-carrito aria-label="Ver mi pedido" title="Mi pedido">🛒<span class="badge-contador hidden">0</span></button>
 <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
 </div>
 </div>
@@ -37,67 +40,29 @@
 
 <section class="content-section">
 <div class="catalogo-layout" style="grid-template-columns:1fr 1.3fr">
-
 <aside class="filtros-panel" style="position:static">
 <div class="titulo-cat">Otras formas de contacto</div>
-<div class="grupo">
-<h4>WhatsApp</h4>
-<p style="margin:0">+56 9 1234 5678</p>
-</div>
-<div class="grupo">
-<h4>Correo</h4>
-<p style="margin:0">hola@lamesadeljusto.cl</p>
-</div>
-<div class="grupo">
-<h4>Horario de atención</h4>
-<p style="margin:0">Lunes a sábado, 9:00 a 19:00 hrs</p>
-</div>
-<div class="grupo">
-<h4>Retiro en tienda</h4>
-<p style="margin:0">Av. Los Almendros 482, Santiago</p>
-</div>
+<div class="grupo"><h4>WhatsApp</h4><p style="margin:0 0 8px" data-cfg="telefono">+56 9 1234 5678</p><a class="btn btn-sm" data-wa="Hola, tengo una consulta" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+<div class="grupo"><h4>Instagram</h4><a class="btn btn-sm btn-outline" data-ig href="#" target="_blank" rel="noopener">Ver Instagram</a></div>
+<div class="grupo"><h4>Correo</h4><p style="margin:0" data-cfg="email">hola@lamesadeljusto.cl</p></div>
+<div class="grupo"><h4>Horario de atención</h4><p style="margin:0" data-cfg="horario">Lunes a sábado, 9:00 a 19:00 hrs</p></div>
+<div class="grupo"><h4>Retiro en tienda</h4><p style="margin:0" data-cfg="direccion">Av. Los Almendros 482, Santiago</p></div>
 </aside>
 
 <div class="info-box">
 <h2>Envíanos un mensaje</h2>
 <p>Responde este formulario y te contactaremos a la brevedad por el medio que prefieras.</p>
-
 <form id="form-contacto" novalidate>
-<div class="campo" id="campo-nombre-c">
-<label for="nombre-c">Nombre</label>
-<input id="nombre-c" placeholder="Tu nombre completo" autocomplete="name">
-<span class="error-msg">Ingresa tu nombre.</span>
-</div>
-
-<div class="campo" id="campo-whatsapp-c">
-<label for="whatsapp-c">WhatsApp</label>
-<input id="whatsapp-c" placeholder="+56 9 1234 5678" inputmode="tel" autocomplete="tel">
-<span class="ayuda">Opcional si prefieres que te contactemos por correo.</span>
-<span class="error-msg">Ingresa un número válido, ej: +56 9 1234 5678.</span>
-</div>
-
-<div class="campo" id="campo-correo-c">
-<label for="correo-c">Correo</label>
-<input id="correo-c" type="email" placeholder="tucorreo@ejemplo.cl" autocomplete="email">
-<span class="error-msg">Ingresa un correo válido.</span>
-</div>
-
-<div class="campo" id="campo-mensaje-c">
-<label for="mensaje-c">Mensaje</label>
-<textarea id="mensaje-c" maxlength="400" placeholder="Cuéntanos en qué te podemos ayudar"></textarea>
-<span class="error-msg">Escribe al menos 10 caracteres.</span>
-</div>
+<div class="campo" id="campo-nombre-c"><label for="nombre-c">Nombre</label><input id="nombre-c" placeholder="Tu nombre completo" autocomplete="name" maxlength="150"><span class="error-msg">Ingresa tu nombre.</span></div>
+<div class="campo" id="campo-whatsapp-c"><label for="whatsapp-c">WhatsApp</label><input id="whatsapp-c" placeholder="+56 9 1234 5678" inputmode="tel" autocomplete="tel" maxlength="20"><span class="ayuda">Opcional si prefieres que te contactemos por correo.</span><span class="error-msg">Ingresa un número válido, ej: +56 9 1234 5678.</span></div>
+<div class="campo" id="campo-correo-c"><label for="correo-c">Correo</label><input id="correo-c" type="email" placeholder="tucorreo@ejemplo.cl" autocomplete="email" maxlength="150"><span class="error-msg">Ingresa un correo válido.</span></div>
+<div class="campo" id="campo-mensaje-c"><label for="mensaje-c">Mensaje</label><textarea id="mensaje-c" maxlength="400" placeholder="Cuéntanos en qué te podemos ayudar"></textarea><span class="error-msg">Escribe al menos 10 caracteres.</span></div>
 <div class="contador-caracteres"><span id="contador-mensaje">0</span>/400</div>
-
+<div id="error-contacto"></div>
 <button type="submit" class="btn btn-bloque" id="btn-enviar">Enviar consulta</button>
-
-<div class="confirmacion-envio" id="confirmacion-contacto">
-<span class="icono">✓</span>
-<span>Mensaje enviado. Te responderemos dentro de las próximas horas hábiles.</span>
-</div>
+<div class="confirmacion-envio" id="confirmacion-contacto"><span class="icono">✓</span><span>Mensaje enviado. Te responderemos dentro de las próximas horas hábiles.</span></div>
 </form>
 </div>
-
 </div>
 </section>
 
@@ -105,56 +70,52 @@
 <div class="footer-grid">
 <div class="footer-brand">
 <a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
-<p>Frutos secos, huevos y alimentos seleccionados para tu hogar o negocio, con retiro en tienda el mismo día.</p>
-<div class="footer-social"><a href="#" aria-label="WhatsApp">💬</a><a href="#" aria-label="Instagram">📷</a></div>
+<p>Frutos secos, huevos y alimentos seleccionados para tu hogar o negocio, con retiro en tienda.</p>
+<div class="footer-social">
+<a data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<a data-ig href="contacto.html" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
 </div>
-<div><h4>Tienda</h4><a href="catalogo.html">Catálogo</a><a href="ofertas.html">Ofertas</a><a href="mayoristas.html">Venta mayorista</a><a href="retiro.html">Retiro en tienda</a></div>
-<div><h4>Empresa</h4><a href="historia.html">Nuestra historia</a><a href="contacto.html">Contacto</a></div>
-<div><h4>Atención</h4><p>Lun a sáb, 9:00–19:00<br>+56 9 1234 5678<br>hola@lamesadeljusto.cl</p></div>
 </div>
-<div class="footer-bottom"><span>© 2026 La Mesa del Justo. Sitio de demostración.</span><span>Retiro en tienda · Sin envíos</span></div>
+<div>
+<h4>Tienda</h4>
+<a href="catalogo.html">Catálogo</a>
+<a href="ofertas.html">Ofertas</a>
+<a href="mayoristas.html">Venta mayorista</a>
+<a href="retiro.html">Mi pedido y retiro</a>
+</div>
+<div>
+<h4>Empresa</h4>
+<a href="historia.html">Nuestra historia</a>
+<a href="contacto.html">Contacto</a>
+<a href="admin.html">Acceso administrador</a>
+</div>
+<div>
+<h4>Atención</h4>
+<p><span data-cfg="horario">Lunes a sábado, 9:00 a 19:00 hrs</span><br><span data-cfg="telefono">+56 9 1234 5678</span><br><span data-cfg="email">hola@lamesadeljusto.cl</span><br><span data-cfg="direccion">Av. Los Almendros 482, Santiago</span></p>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 La Mesa del Justo SpA</span>
+<span>Retiro en tienda · Pago al retirar</span>
+</div>
 </footer>
-
-<script src="site.js"></script>
-<script>
-const mensajeEl = document.getElementById("mensaje-c");
-mensajeEl.addEventListener("input", ()=>{
-  document.getElementById("contador-mensaje").textContent = mensajeEl.value.length;
-});
-
-function validar(id, condicion){
-  document.getElementById("campo-"+id).classList.toggle("con-error", !condicion);
-  return condicion;
-}
-
-document.getElementById("form-contacto").addEventListener("submit", function(e){
+<script src="js/menu.js"></script>
+<script type="module">
+import { sb, esc } from "./js/app.js";
+const $ = id => document.getElementById(id);
+$("mensaje-c").addEventListener("input", () => $("contador-mensaje").textContent = $("mensaje-c").value.length);
+const v = (id, c) => { $("campo-" + id).classList.toggle("con-error", !c); return c; };
+$("form-contacto").addEventListener("submit", async e => {
   e.preventDefault();
-  const form = e.target;
-  const nombre = document.getElementById("nombre-c").value.trim();
-  const whatsapp = document.getElementById("whatsapp-c").value.trim();
-  const correo = document.getElementById("correo-c").value.trim();
-  const mensaje = document.getElementById("mensaje-c").value.trim();
-
-  const whatsappValido = whatsapp==="" || /^[+\d][\d\s]{7,}$/.test(whatsapp);
-  const correoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
-
-  const ok1 = validar("nombre-c", nombre.length>1);
-  const ok2 = validar("whatsapp-c", whatsappValido);
-  const ok3 = validar("correo-c", correoValido);
-  const ok4 = validar("mensaje-c", mensaje.length>=10);
-  if(!ok1 || !ok2 || !ok3 || !ok4) return;
-
-  const boton = document.getElementById("btn-enviar");
-  boton.setAttribute("data-cargando","true");
-  boton.disabled = true;
-
-  setTimeout(()=>{
-    boton.removeAttribute("data-cargando");
-    boton.disabled = false;
-    document.getElementById("confirmacion-contacto").classList.add("mostrar");
-    form.reset();
-    document.getElementById("contador-mensaje").textContent = "0";
-  }, 1100);
+  const nombre = $("nombre-c").value.trim(), wa = $("whatsapp-c").value.trim(), correo = $("correo-c").value.trim(), msj = $("mensaje-c").value.trim();
+  const ok = [v("nombre-c", nombre.length > 1), v("whatsapp-c", wa === "" || /^\+?[0-9 ]{8,16}$/.test(wa)),
+              v("correo-c", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)), v("mensaje-c", msj.length >= 10)].every(Boolean);
+  if (!ok) return;
+  const b = $("btn-enviar"); b.disabled = true; b.setAttribute("data-cargando", "true"); $("error-contacto").innerHTML = "";
+  const { error } = await sb.from("mensaje_contacto").insert({ tipo: "contacto", nombre, whatsapp: wa || null, email: correo, mensaje: msj });
+  b.disabled = false; b.removeAttribute("data-cargando");
+  if (error) { $("error-contacto").innerHTML = `<div class="aviso error">No pudimos enviar tu mensaje. Intenta nuevamente o escríbenos por WhatsApp.</div>`; return; }
+  $("confirmacion-contacto").classList.add("mostrar"); e.target.reset(); $("contador-mensaje").textContent = "0";
 });
 </script>
 </body>

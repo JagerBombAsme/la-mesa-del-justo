@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel administrativo — La Mesa del Justo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+
+<!-- ============ Inicio de sesión ============ -->
+<section id="vista-login" class="login-wrap hidden">
+<div class="login-card">
+<a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
+<h1>Panel administrativo</h1>
+<p>Ingresa con la cuenta de administrador entregada por el negocio.</p>
+<form id="form-login" novalidate>
+<div class="campo"><label for="login-email">Correo</label><input id="login-email" type="email" autocomplete="username" required></div>
+<div class="campo"><label for="login-pass">Contraseña</label><input id="login-pass" type="password" autocomplete="current-password" required></div>
+<div id="login-error"></div>
+<button class="btn btn-bloque" type="submit" id="btn-login">Ingresar</button>
+</form>
+<button class="btn-link" id="btn-recuperar" type="button">¿Olvidaste tu contraseña?</button>
+<p class="ayuda"><a href="index.html">← Volver al sitio</a></p>
+</div>
+</section>
+
+<!-- ============ Panel ============ -->
+<div id="vista-panel" class="panel-wrap hidden">
+<aside class="sidebar">
+<a href="index.html" class="brand" target="_blank" rel="noopener">La Mesa <span>del Justo</span></a>
+<div class="usuario"><span class="avatar" id="avatar">A</span><div><b id="nombre-admin">Administrador</b><small>Administrador</small></div></div>
+<nav id="menu-admin">
+<button data-vista="inicio" class="activo">🏠 Inicio</button>
+<button data-vista="productos">📦 Productos</button>
+<button data-vista="categorias">🗂️ Categorías</button>
+<button data-vista="pedidos">🧾 Pedidos <span class="pill" id="pill-pedidos"></span></button>
+<button data-vista="mensajes">✉️ Mensajes <span class="pill" id="pill-mensajes"></span></button>
+<button data-vista="configuracion">⚙️ Configuración</button>
+</nav>
+<button class="btn-link salir" id="btn-salir">Cerrar sesión</button>
+</aside>
+
+<main class="contenido">
+<!-- Inicio -->
+<section data-seccion="inicio">
+<div class="kicker">Resumen</div><h1>Hola 👋</h1>
+<div class="kpis" id="kpis"></div>
+<h2>Pedidos por atender</h2>
+<div id="inicio-pedidos"></div>
+</section>
+
+<!-- Productos -->
+<section data-seccion="productos" class="hidden">
+<div class="cabecera-seccion"><div><div class="kicker">Catálogo</div><h1>Productos</h1><p>Administra lo que aparece en el catálogo y en ofertas.</p></div>
+<button class="btn" id="nuevo-producto">+ Nuevo producto</button></div>
+<div class="barra-filtros">
+<input type="search" id="f-prod-texto" placeholder="Buscar por nombre…" aria-label="Buscar producto">
+<select id="f-prod-cat" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option></select>
+<select id="f-prod-disp" aria-label="Filtrar por disponibilidad"><option value="">Disponibilidad</option><option value="si">Disponible</option><option value="no">Agotado</option></select>
+<select id="f-prod-pub" aria-label="Filtrar por publicación"><option value="">Publicación</option><option value="si">Publicado</option><option value="no">Borrador</option></select>
+</div>
+<div class="tabla-wrap"><table class="tabla"><thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Disponibilidad</th><th>Publicación</th><th>Acciones</th></tr></thead><tbody id="tbody-productos"></tbody></table></div>
+</section>
+
+<!-- Categorías -->
+<section data-seccion="categorias" class="hidden">
+<div class="cabecera-seccion"><div><div class="kicker">Catálogo</div><h1>Categorías</h1><p>Ordenan el catálogo y los filtros del sitio.</p></div></div>
+<form id="form-categoria" class="fila-form">
+<input id="cat-nombre" placeholder="Nombre de la nueva categoría" maxlength="100" aria-label="Nombre de la categoría">
+<input id="cat-desc" placeholder="Descripción corta (opcional)" maxlength="200" aria-label="Descripción">
+<button class="btn" type="submit">Agregar</button>
+</form>
+<div class="tabla-wrap"><table class="tabla"><thead><tr><th>Orden</th><th>Nombre</th><th>Descripción</th><th>Productos</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="tbody-categorias"></tbody></table></div>
+</section>
+
+<!-- Pedidos -->
+<section data-seccion="pedidos" class="hidden">
+<div class="cabecera-seccion"><div><div class="kicker">Gestión</div><h1>Pedidos</h1><p>Revisa y acompaña cada solicitud hasta su entrega.</p></div>
+<button class="btn btn-outline" id="recargar-pedidos">↻ Actualizar</button></div>
+<div class="tabs" id="tabs-pedidos">
+<button data-grupo="todos" class="activo">Todos</button>
+<button data-grupo="recibido">Recibidos</button>
+<button data-grupo="proceso">En proceso</button>
+<button data-grupo="cerrados">Completados</button>
+</div>
+<div class="barra-filtros">
+<input type="search" id="f-ped-texto" placeholder="Buscar por número o cliente…" aria-label="Buscar pedido">
+<input type="date" id="f-ped-fecha" aria-label="Filtrar por fecha">
+<select id="f-ped-estado" aria-label="Filtrar por estado"><option value="">Todos los estados</option></select>
+</div>
+<div class="tabla-wrap"><table class="tabla"><thead><tr><th>Pedido</th><th>Cliente</th><th>Fecha</th><th>Retiro</th><th>Total</th><th>Estado</th><th></th></tr></thead><tbody id="tbody-pedidos"></tbody></table></div>
+</section>
+
+<!-- Mensajes -->
+<section data-seccion="mensajes" class="hidden">
+<div class="cabecera-seccion"><div><div class="kicker">Contacto</div><h1>Mensajes y cotizaciones</h1><p>Lo que llega desde los formularios de Contacto y Mayoristas.</p></div></div>
+<div class="tabs" id="tabs-mensajes"><button data-tipo="" class="activo">Todos</button><button data-tipo="contacto">Contacto</button><button data-tipo="mayorista">Mayoristas</button></div>
+<div id="lista-mensajes"></div>
+</section>
+
+<!-- Configuración -->
+<section data-seccion="configuracion" class="hidden">
+<div class="cabecera-seccion"><div><div class="kicker">Sitio</div><h1>Configuración</h1><p>Datos de contacto, redes sociales, horarios de retiro y vigencia de ofertas.</p></div></div>
+<form id="form-config" class="tarjeta"></form>
+<form id="form-pass" class="tarjeta" novalidate>
+<h2>Cambiar mi contraseña</h2>
+<div class="campo"><label for="pass-nueva">Nueva contraseña (mínimo 10 caracteres)</label><input id="pass-nueva" type="password" autocomplete="new-password" minlength="10"></div>
+<div class="campo"><label for="pass-rep">Repetir contraseña</label><input id="pass-rep" type="password" autocomplete="new-password"></div>
+<button class="btn" type="submit">Actualizar contraseña</button>
+</form>
+</section>
+</main>
+</div>
+
+<!-- ============ Modal producto ============ -->
+<dialog id="modal-producto" class="modal">
+<form id="form-producto" method="dialog" novalidate>
+<h2 id="titulo-modal">Nuevo producto</h2>
+<div class="grid-2">
+<div class="campo" id="campo-p-nombre"><label for="p-nombre">Nombre</label><input id="p-nombre" maxlength="150"><span class="error-msg">Ingresa el nombre.</span></div>
+<div class="campo"><label for="p-cat">Categoría</label><select id="p-cat"></select></div>
+<div class="campo" id="campo-p-precio"><label for="p-precio">Precio (CLP, solo números)</label><input id="p-precio" type="number" min="0" step="10" inputmode="numeric"><span class="error-msg">Ingresa un precio válido.</span></div>
+<div class="campo"><label for="p-antes">Precio anterior (opcional, para ofertas)</label><input id="p-antes" type="number" min="0" step="10" inputmode="numeric"></div>
+</div>
+<div class="campo"><label for="p-desc">Descripción</label><textarea id="p-desc" maxlength="500"></textarea></div>
+<div class="campo"><label for="p-img">Imagen (JPG, PNG o WebP, máx. 2 MB)</label><input id="p-img" type="file" accept="image/jpeg,image/png,image/webp"><img id="p-preview" class="preview hidden" alt="Vista previa"></div>
+<div class="checks">
+<label><input type="checkbox" id="p-disp" checked> Disponible</label>
+<label><input type="checkbox" id="p-activo" checked> Publicado</label>
+<label><input type="checkbox" id="p-dest"> Destacado en inicio</label>
+<label><input type="checkbox" id="p-oferta"> Es oferta</label>
+<input id="p-etq" placeholder="Etiqueta (ej: -20%, 2x1)" maxlength="30" aria-label="Etiqueta de oferta">
+</div>
+<div id="error-producto"></div>
+<div class="acciones-modal"><button type="button" class="btn btn-outline" id="cancelar-producto">Cancelar</button><button type="submit" class="btn" id="guardar-producto" value="default">Guardar</button></div>
+</form>
+</dialog>
+
+<!-- ============ Modal pedido ============ -->
+<dialog id="modal-pedido" class="modal modal-ancho"><div id="detalle-pedido"></div></dialog>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

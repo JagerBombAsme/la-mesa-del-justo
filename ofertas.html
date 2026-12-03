@@ -4,13 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ofertas — La Mesa del Justo</title>
-<meta name="description" content="Promociones y combos con precios preferenciales, por tiempo limitado.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Packs familiares y combos negocio con precios preferenciales.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+
 </head>
 <body>
-
 <header>
 <div class="header-inner">
 <a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
@@ -23,7 +22,11 @@
 <a href="contacto.html">Contacto</a>
 </nav>
 <div class="acciones">
-<a href="retiro.html" class="icon-btn" title="Mi pedido" aria-label="Mi pedido">🛒</a>
+<div class="social-head">
+<a class="icon-btn" data-ig href="contacto.html" target="_blank" rel="noopener" aria-label="Instagram de La Mesa del Justo" title="Instagram">📷</a>
+<a class="icon-btn" data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener" aria-label="WhatsApp de La Mesa del Justo" title="WhatsApp">💬</a>
+</div>
+<button class="icon-btn" data-abrir-carrito aria-label="Ver mi pedido" title="Mi pedido">🛒<span class="badge-contador hidden">0</span></button>
 <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
 </div>
 </div>
@@ -33,7 +36,7 @@
 <div class="miga">Inicio / Ofertas</div>
 <h1>Ofertas especiales</h1>
 <p>Packs familiares y combos negocio con precios preferenciales, disponibles por tiempo limitado.</p>
-<div class="cuenta-regresiva" id="cuenta-regresiva">
+<div class="cuenta-regresiva" id="cuenta-regresiva" aria-label="Tiempo restante de las ofertas">
 <div><span id="cr-dias">00</span><small>días</small></div>
 <div><span id="cr-horas">00</span><small>horas</small></div>
 <div><span id="cr-min">00</span><small>min</small></div>
@@ -42,44 +45,7 @@
 </section>
 
 <section class="content-section">
-<div class="card-grid">
-
-<div class="producto-card oferta-card">
-<span class="badge rojo">Oferta</span>
-<span class="descuento-tag">-20%</span>
-<img src="imagenes/frutos-secos.jpeg" alt="Pack familiar de frutos secos">
-<h3>Pack familiar frutos secos</h3>
-<p class="desc">3 bolsas de 500g: mix premium, almendras y nueces.</p>
-<div class="fila-precio">
-<div><span class="precio-antes">$26.970</span><span class="precio">$21.580</span></div>
-</div>
-<button class="btn btn-sm btn-bloque" style="margin-top:14px" onclick="agregarOferta('Pack familiar frutos secos', 21580)">Agregar oferta</button>
-</div>
-
-<div class="producto-card oferta-card">
-<span class="badge rojo">2x1</span>
-<img src="imagenes/huevos.jpeg" alt="2x1 huevos de campo">
-<h3>2×1 huevos de campo 12 un.</h3>
-<p class="desc">Lleva dos bandejas de huevos de campo y paga una.</p>
-<div class="fila-precio">
-<div><span class="precio-antes">$6.980</span><span class="precio">$3.490</span></div>
-</div>
-<button class="btn btn-sm btn-bloque" style="margin-top:14px" onclick="agregarOferta('2×1 huevos de campo', 3490)">Agregar oferta</button>
-</div>
-
-<div class="producto-card oferta-card">
-<span class="badge rojo">Combo negocio</span>
-<span class="descuento-tag">-15%</span>
-<img src="imagenes/productos.jpeg" alt="Combo negocio harinas y avena">
-<h3>Combo negocio harinas</h3>
-<p class="desc">5 kg harina integral + 5 kg avena en hojuelas, ideal para cafeterías.</p>
-<div class="fila-precio">
-<div><span class="precio-antes">$28.500</span><span class="precio">$24.225</span></div>
-</div>
-<button class="btn btn-sm btn-bloque" style="margin-top:14px" onclick="agregarOferta('Combo negocio harinas', 24225)">Agregar oferta</button>
-</div>
-
-</div>
+<div class="card-grid" id="grid-ofertas"><div class="cargando">Cargando ofertas…</div></div>
 </section>
 
 <section class="section" style="padding-top:0">
@@ -96,44 +62,73 @@
 <div class="footer-grid">
 <div class="footer-brand">
 <a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
-<p>Frutos secos, huevos y alimentos seleccionados para tu hogar o negocio, con retiro en tienda el mismo día.</p>
-<div class="footer-social"><a href="#" aria-label="WhatsApp">💬</a><a href="#" aria-label="Instagram">📷</a></div>
+<p>Frutos secos, huevos y alimentos seleccionados para tu hogar o negocio, con retiro en tienda.</p>
+<div class="footer-social">
+<a data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<a data-ig href="contacto.html" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
 </div>
-<div><h4>Tienda</h4><a href="catalogo.html">Catálogo</a><a href="ofertas.html">Ofertas</a><a href="mayoristas.html">Venta mayorista</a><a href="retiro.html">Retiro en tienda</a></div>
-<div><h4>Empresa</h4><a href="historia.html">Nuestra historia</a><a href="contacto.html">Contacto</a></div>
-<div><h4>Atención</h4><p>Lun a sáb, 9:00–19:00<br>+56 9 1234 5678<br>hola@lamesadeljusto.cl</p></div>
 </div>
-<div class="footer-bottom"><span>© 2026 La Mesa del Justo. Sitio de demostración.</span><span>Retiro en tienda · Sin envíos</span></div>
+<div>
+<h4>Tienda</h4>
+<a href="catalogo.html">Catálogo</a>
+<a href="ofertas.html">Ofertas</a>
+<a href="mayoristas.html">Venta mayorista</a>
+<a href="retiro.html">Mi pedido y retiro</a>
+</div>
+<div>
+<h4>Empresa</h4>
+<a href="historia.html">Nuestra historia</a>
+<a href="contacto.html">Contacto</a>
+<a href="admin.html">Acceso administrador</a>
+</div>
+<div>
+<h4>Atención</h4>
+<p><span data-cfg="horario">Lunes a sábado, 9:00 a 19:00 hrs</span><br><span data-cfg="telefono">+56 9 1234 5678</span><br><span data-cfg="email">hola@lamesadeljusto.cl</span><br><span data-cfg="direccion">Av. Los Almendros 482, Santiago</span></p>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 La Mesa del Justo SpA</span>
+<span>Retiro en tienda · Pago al retirar</span>
+</div>
 </footer>
-
-<div class="toast" id="toast"></div>
-
-<script src="site.js"></script>
-<script>
-const fin = new Date();
-fin.setDate(fin.getDate()+2);
-fin.setHours(fin.getHours()+6);
-
-function actualizarCuenta(){
-  const ahora = new Date();
-  let diff = Math.max(0, fin - ahora);
-  const dias = Math.floor(diff/(1000*60*60*24));
-  const horas = Math.floor(diff/(1000*60*60)%24);
-  const min = Math.floor(diff/(1000*60)%60);
-  const seg = Math.floor(diff/1000%60);
-  document.getElementById("cr-dias").textContent = String(dias).padStart(2,"0");
-  document.getElementById("cr-horas").textContent = String(horas).padStart(2,"0");
-  document.getElementById("cr-min").textContent = String(min).padStart(2,"0");
-  document.getElementById("cr-seg").textContent = String(seg).padStart(2,"0");
+<script src="js/menu.js"></script>
+<script type="module">
+import { sb, esc, clp, imgSrc, agregar, config } from "./js/app.js";
+const grid = document.getElementById("grid-ofertas");
+const cfg = await config();
+const fin = new Date(cfg.fin_ofertas || Date.now());
+const vigente = () => fin - new Date() > 0;
+function cuenta() {
+  const d = Math.max(0, fin - new Date());
+  const p = n => String(n).padStart(2, "0");
+  document.getElementById("cr-dias").textContent = p(Math.floor(d / 864e5));
+  document.getElementById("cr-horas").textContent = p(Math.floor(d / 36e5) % 24);
+  document.getElementById("cr-min").textContent = p(Math.floor(d / 6e4) % 60);
+  document.getElementById("cr-seg").textContent = p(Math.floor(d / 1e3) % 60);
 }
-actualizarCuenta();
-setInterval(actualizarCuenta, 1000);
+cuenta(); setInterval(cuenta, 1000);
 
-function agregarOferta(nombre, precio){
-  const datos = encodeURIComponent(JSON.stringify([{nombre, cant:1, precio}]));
-  mostrarToast(nombre + " agregada — continúa en retiro");
-  setTimeout(()=>{ location.href = "retiro.html?pedido=" + datos; }, 900);
-}
+const { data, error } = await sb.from("producto").select("id_producto,nombre,descripcion,precio,precio_antes,etiqueta_oferta,imagen_url,disponible")
+  .eq("activo", true).eq("en_oferta", true).order("precio");
+if (error) grid.innerHTML = '<div class="aviso error">No pudimos cargar las ofertas.</div>';
+else if (!vigente()) grid.innerHTML = '<div class="info-box"><h2>Las ofertas terminaron</h2><p>Pronto publicaremos nuevas promociones. Mientras tanto, revisa el catálogo.</p><a class="btn" href="catalogo.html">Ver catálogo</a></div>';
+else grid.innerHTML = data.map(p => {
+  const dcto = p.precio_antes ? Math.round((1 - p.precio / p.precio_antes) * 100) : 0;
+  return `
+  <div class="producto-card oferta-card${p.disponible ? "" : " agotado"}">
+    <span class="badge rojo">${esc(p.etiqueta_oferta || "Oferta")}</span>
+    ${dcto > 0 && !/x/i.test(p.etiqueta_oferta || "") ? `<span class="descuento-tag">-${dcto}%</span>` : ""}
+    <img src="${esc(imgSrc(p.imagen_url))}" alt="${esc(p.nombre)}" loading="lazy">
+    <h3>${esc(p.nombre)}</h3>
+    <p class="desc">${esc(p.descripcion || "")}</p>
+    <div class="fila-precio"><div>${p.precio_antes ? `<span class="precio-antes">${clp(p.precio_antes)}</span>` : ""}<span class="precio">${clp(p.precio)}</span></div></div>
+    <button class="btn btn-sm btn-bloque" style="margin-top:14px" data-id="${p.id_producto}" data-nombre="${esc(p.nombre)}" ${p.disponible ? "" : "disabled"}>${p.disponible ? "Agregar oferta" : "Agotada"}</button>
+  </div>`;
+}).join("") || '<p>No hay ofertas activas en este momento.</p>';
+grid.addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]");
+  if (b && !b.disabled) { agregar(b.dataset.id, 1, b.dataset.nombre); window.abrirCarrito?.(); }
+});
 </script>
 </body>
 </html>
