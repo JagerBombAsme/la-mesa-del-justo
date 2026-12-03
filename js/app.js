@@ -20,6 +20,13 @@ export function toast(mensaje, icono = "✓") {
   clearTimeout(t._t);
   t._t = setTimeout(() => t.classList.remove("mostrar"), 2600);
 }
+/* "2026-12-04 10:00 – 12:00" → "jueves 4 de diciembre, 10:00 – 12:00" */
+export function fmtHorario(h) {
+  const m = /^(\d{4})-(\d{2})-(\d{2}) (.+)$/.exec(String(h || ""));
+  if (!m) return String(h || "");
+  const d = new Date(+m[1], +m[2] - 1, +m[3]);
+  return d.toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long" }) + ", " + m[4];
+}
 export const ESTADOS = {
   recibido: "Recibido",
   confirmado: "Confirmado",
@@ -72,7 +79,7 @@ export async function productosDelCarrito() {
   const ids = Object.keys(items).map(Number);
   if (!ids.length) return { lineas: [], total: 0, retirados: [] };
   const { data, error } = await sb.from("producto")
-    .select("id_producto,nombre,precio,imagen_url,disponible,activo").in("id_producto", ids);
+    .select("id_producto,nombre,precio:precio_vigente,imagen_url,disponible,activo").in("id_producto", ids);
   if (error) throw error;
   const lineas = [], retirados = [];
   for (const id of ids) {

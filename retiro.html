@@ -154,10 +154,42 @@
 </footer>
 <script src="js/menu.js"></script>
 <script type="module">
-import { sb, esc, clp, carrito, productosDelCarrito, config, ESTADOS } from "./js/app.js";
+import { sb, esc, clp, carrito, productosDelCarrito, config, ESTADOS, fmtHorario } from "./js/app.js";
 const $ = id => document.getElementById(id);
 const cfg = await config();
-$("horario").innerHTML = String(cfg.horarios_retiro || "Por coordinar").split("|").map(h => `<option>${esc(h.trim())}</option>`).join("");
+/* Horarios con fecha real: próximos días hábiles, sin bloques que ya empezaron */
+const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+function opcionesRetiro() {
+  const bloques = String(cfg.horarios_retiro || "").split("|").map(b => b.trim()).filter(b => /^\d{2}:\d{2} – \d{2}:\d{2}$/.test(b));
+  const dias = String(cfg.dias_retiro ?? "1,2,3,4,5,6").split(",").map(Number);
+  const adelante = parseInt(cfg.dias_anticipacion, 10) || 3;
+  const ahora = new Date(), out = [];
+  for (let i = 0; i <= adelante; i++) {
+    const d = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate() + i);
+    if (!dias.includes(d.getDay())) continue;
+    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const nombreDia = i === 0 ? "Hoy" : i === 1 ? "Mañana" : DIAS[d.getDay()][0].toUpperCase() + DIAS[d.getDay()].slice(1);
+    for (const b of bloques) {
+      const [h, m] = b.slice(0, 5).split(":").map(Number);
+      if (new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m) <= new Date(ahora.getTime() + 30 * 60000)) continue;
+      out.push({ valor: `${iso} ${b}`, texto: `${nombreDia} ${d.getDate()} de ${MESES[d.getMonth()]}, ${b}` });
+    }
+  }
+  return out;
+}
+const opciones = opcionesRetiro();
+$("horario").innerHTML = opciones.length
+  ? opciones.map(o => `<option value="${esc(o.valor)}">${esc(o.texto)}</option>`).join("")
+  : '<option value="">No hay horarios disponibles en los próximos días</option>';
+const textoHorario = () => $("horario").selectedOptions[0]?.textContent || "";
+const MAX_UNIDADES = parseInt(cfg.max_unidades_pedido, 10) || 200;
+/* Clave del envío: si la respuesta se pierde y el cliente reintenta, no se duplica el pedido */
+function claveEnvio() {
+  let k = sessionStorage.getItem("lmj_clave_envio");
+  if (!k) { k = crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)); sessionStorage.setItem("lmj_clave_envio", k); }
+  return k;
+}
 
 let resumen = { lineas: [], total: 0 };
 async function cargar() {
@@ -187,25 +219,29 @@ $("form-pedido").addEventListener("submit", async e => {
               marcar("telefono", /^\+?[0-9 ]{8,16}$/.test(tel)),
               marcar("email", email === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))].every(Boolean);
   if (!ok) return;
+  if (!$("horario").value) { $("error-envio").innerHTML = '<div class="aviso error">No hay horarios de retiro disponibles. Escríbenos por WhatsApp para coordinar.</div>'; return; }
+  const unidades = resumen.lineas.reduce((s, l) => s + l.cantidad, 0);
+  if (unidades > MAX_UNIDADES) { $("error-envio").innerHTML = `<div class="aviso error">Un pedido web admite hasta ${MAX_UNIDADES} unidades y el tuyo tiene ${unidades}. Para más, usa <a href="mayoristas.html">Compras por volumen</a>.</div>`; return; }
   $("p1").className = "paso completado"; $("p2").className = "paso activo";
   const btn = $("btn-confirmar"); btn.disabled = true; btn.setAttribute("data-cargando", "true");
   $("error-envio").innerHTML = "";
   const items = resumen.lineas.map(l => ({ id_producto: l.id_producto, cantidad: l.cantidad }));
   const { data, error } = await sb.rpc("registrar_pedido", {
     p_nombre: nombre, p_telefono: tel, p_email: email, p_horario: $("horario").value,
-    p_observaciones: $("observaciones").value, p_items: items });
+    p_observaciones: $("observaciones").value, p_items: items, p_clave: claveEnvio() });
   btn.disabled = false; btn.removeAttribute("data-cargando");
   if (error || !data?.length) {
-    $("error-envio").innerHTML = `<div class="aviso error">No pudimos registrar tu pedido: ${esc(error?.message || "intenta nuevamente")}.</div>`;
+    const texto = error?.code === "P0001" ? esc(error.message) + "." : "No pudimos registrar tu pedido. Revisa tu conexión e intenta nuevamente; si ya se había registrado, no se duplicará.";
+    $("error-envio").innerHTML = `<div class="aviso error">${texto}</div>`;
     await cargar(); return;
   }
   const r = data[0];
-  carrito.vaciar();
+  carrito.vaciar(); sessionStorage.removeItem("lmj_clave_envio");
   $("p2").className = "paso completado"; $("p3").className = "paso activo";
   $("formulario").classList.add("hidden"); $("final").classList.remove("hidden");
   $("numero-pedido").textContent = "Pedido " + r.codigo;
   $("cliente").textContent = nombre; $("telefono-final").textContent = tel;
-  $("hora").textContent = $("horario").value; $("total-final").textContent = clp(r.total);
+  $("hora").textContent = textoHorario(); $("total-final").textContent = clp(r.total);
   $("qrcode").innerHTML = "";
   new QRCode($("qrcode"), { text: r.codigo, width: 200, height: 200 });
   $("c-codigo").value = r.codigo; $("c-telefono").value = tel;
@@ -222,7 +258,7 @@ $("form-consulta").addEventListener("submit", async e => {
   if (error || !data?.length) { out.innerHTML = '<div class="aviso error">No encontramos un pedido con esos datos.</div>'; return; }
   const p = data[0];
   out.innerHTML = `<div class="aviso"><b>${esc(p.codigo)}</b> · ${esc(p.nombre_cliente)} · ${clp(p.total)}<br>
-    Estado: <span class="estado-pedido ${esc(p.estado)}">${esc(ESTADOS[p.estado] || p.estado)}</span> · Retiro: ${esc(p.horario_retiro)}</div>`;
+    Estado: <span class="estado-pedido ${esc(p.estado)}">${esc(ESTADOS[p.estado] || p.estado)}</span> · Retiro: ${esc(fmtHorario(p.horario_retiro))}</div>`;
 });
 const pre = new URLSearchParams(location.search).get("codigo");
 if (pre) $("c-codigo").value = pre;

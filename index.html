@@ -119,7 +119,7 @@ if (!cats.error) {
     `<a class="categoria" href="catalogo.html?cat=${encodeURIComponent(c.slug)}"><h3>${esc(c.nombre)}</h3><p>${esc(c.descripcion || "")}</p></a>`).join(""));
 }
 const grid = document.getElementById("destacados");
-const { data, error } = await sb.from("producto").select("id_producto,nombre,descripcion,precio,imagen_url,disponible")
+const { data, error } = await sb.from("producto").select("id_producto,nombre,descripcion,precio:precio_vigente,imagen_url,disponible")
   .eq("activo", true).eq("destacado", true).order("nombre").limit(6);
 if (error) grid.innerHTML = '<div class="aviso error">No pudimos cargar los productos. Intenta recargar la página.</div>';
 else grid.innerHTML = data.map(p => `

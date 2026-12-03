@@ -108,10 +108,10 @@ function cuenta() {
 }
 cuenta(); setInterval(cuenta, 1000);
 
-const { data, error } = await sb.from("producto").select("id_producto,nombre,descripcion,precio,precio_antes,etiqueta_oferta,imagen_url,disponible")
+const { data, error } = await sb.from("producto").select("id_producto,nombre,descripcion,precio:precio_vigente,precio_antes,etiqueta_oferta,imagen_url,disponible,oferta_vigente")
   .eq("activo", true).eq("en_oferta", true).order("precio");
 if (error) grid.innerHTML = '<div class="aviso error">No pudimos cargar las ofertas.</div>';
-else if (!vigente()) grid.innerHTML = '<div class="info-box"><h2>Las ofertas terminaron</h2><p>Pronto publicaremos nuevas promociones. Mientras tanto, revisa el catálogo.</p><a class="btn" href="catalogo.html">Ver catálogo</a></div>';
+else if (!vigente() || !data.some(p => p.oferta_vigente)) grid.innerHTML = '<div class="info-box"><h2>Las ofertas terminaron</h2><p>Pronto publicaremos nuevas promociones. Mientras tanto, revisa el catálogo.</p><a class="btn" href="catalogo.html">Ver catálogo</a></div>';
 else grid.innerHTML = data.map(p => {
   const dcto = p.precio_antes ? Math.round((1 - p.precio / p.precio_antes) * 100) : 0;
   return `

@@ -15,6 +15,11 @@ const SIGUIENTES = {
   retirado: [], cancelado: [],
 };
 const GRUPOS = { todos: null, recibido: ["recibido"], proceso: ["confirmado", "preparando", "listo_para_retirar"], cerrados: ["retirado", "cancelado"] };
+function fmtHorario(h) {
+  const m = /^(\d{4})-(\d{2})-(\d{2}) (.+)$/.exec(String(h || ""));
+  if (!m) return String(h || "");
+  return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long" }) + ", " + m[4];
+}
 const CONFIG_CAMPOS = [
   ["whatsapp", "WhatsApp (solo números con código país, ej: 56912345678)"],
   ["instagram", "Usuario de Instagram (sin @)"],
@@ -22,7 +27,10 @@ const CONFIG_CAMPOS = [
   ["email", "Correo de contacto"],
   ["direccion", "Dirección del local"],
   ["horario", "Horario de atención"],
-  ["horarios_retiro", "Opciones de horario de retiro (separadas por |)"],
+  ["horarios_retiro", "Bloques de retiro, formato HH:MM – HH:MM separados por | (ej: 10:00 – 12:00|15:00 – 18:00)"],
+  ["dias_retiro", "Días con retiro: 0=domingo, 1=lunes … 6=sábado (ej: 1,2,3,4,5,6)"],
+  ["dias_anticipacion", "Cuántos días hacia adelante se puede elegir el retiro"],
+  ["max_unidades_pedido", "Máximo de unidades por pedido web"],
   ["fin_ofertas", "Fin de las ofertas (AAAA-MM-DDTHH:MM:SS)"],
 ];
 
@@ -227,7 +235,7 @@ $("p-img").addEventListener("change", () => {
 $("form-producto").addEventListener("submit", async e => {
   e.preventDefault();
   const nombre = $("p-nombre").value.trim(), precio = parseInt($("p-precio").value, 10);
-  const okN = nombre.length >= 2, okP = Number.isInteger(precio) && precio >= 0;
+  const okN = nombre.length >= 2, okP = Number.isInteger(precio) && precio >= 1;
   $("campo-p-nombre").classList.toggle("con-error", !okN); $("campo-p-precio").classList.toggle("con-error", !okP);
   if (!okN || !okP) return;
   const antes = parseInt($("p-antes").value, 10);
@@ -274,7 +282,7 @@ function filaPedido(p) {
     <td><b>${esc(p.codigo)}</b></td>
     <td>${esc(p.nombre_cliente)}<br><small>${esc(p.telefono)}</small></td>
     <td>${fecha(p.fecha_creacion)}</td>
-    <td>${esc(p.horario_retiro)}</td>
+    <td>${esc(fmtHorario(p.horario_retiro))}</td>
     <td>${clp(p.total)}</td>
     <td><span class="estado-pedido ${esc(p.estado)}">${ESTADOS[p.estado]}</span></td>
     <td><button class="btn-mini" data-ver-pedido="${p.id_pedido}">Ver detalle ›</button></td>
@@ -304,7 +312,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-ver-
 async function verPedido(id) {
   const p = pedidos.find(x => String(x.id_pedido) === String(id)); if (!p) return;
   const wa = String(p.telefono).replace(/\D/g, "");
-  const msjListo = `Hola ${p.nombre_cliente.split(" ")[0]}, tu pedido ${p.codigo} de La Mesa del Justo está listo para retirar (${p.horario_retiro}). Total: ${clp(p.total)}. ¡Te esperamos!`;
+  const msjListo = `Hola ${p.nombre_cliente.split(" ")[0]}, tu pedido ${p.codigo} de La Mesa del Justo está listo para retirar (${fmtHorario(p.horario_retiro)}). Total: ${clp(p.total)}. ¡Te esperamos!`;
   const sig = SIGUIENTES[p.estado];
   $("detalle-pedido").innerHTML = `
     <div class="cabecera-seccion"><div><div class="kicker">Pedido</div><h2>${esc(p.codigo)}</h2></div>
@@ -313,7 +321,7 @@ async function verPedido(id) {
       <p><small>Cliente</small><b>${esc(p.nombre_cliente)}</b></p>
       <p><small>WhatsApp</small><b><a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">${esc(p.telefono)}</a></b></p>
       <p><small>Correo</small><b>${esc(p.email || "—")}</b></p>
-      <p><small>Horario de retiro</small><b>${esc(p.horario_retiro)}</b></p>
+      <p><small>Horario de retiro</small><b>${esc(fmtHorario(p.horario_retiro))}</b></p>
       <p><small>Creado</small><b>${fecha(p.fecha_creacion)}</b></p>
       <p><small>Última actualización</small><b>${fecha(p.fecha_actualizacion)}</b></p>
     </div>

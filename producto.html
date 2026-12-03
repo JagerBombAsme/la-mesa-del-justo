@@ -76,7 +76,7 @@ import { sb, esc, clp, imgSrc, carrito, agregar } from "./js/app.js";
 const id = parseInt(new URLSearchParams(location.search).get("id"), 10);
 const cont = document.getElementById("ficha");
 const { data: p, error } = Number.isInteger(id)
-  ? await sb.from("producto").select("id_producto,nombre,descripcion,precio,precio_antes,imagen_url,disponible,categoria(nombre,slug)").eq("id_producto", id).eq("activo", true).maybeSingle()
+  ? await sb.from("producto").select("id_producto,nombre,descripcion,precio:precio_vigente,precio_antes,oferta_vigente,imagen_url,disponible,categoria(nombre,slug)").eq("id_producto", id).eq("activo", true).maybeSingle()
   : { data: null, error: null };
 if (error || !p) {
   cont.innerHTML = '<div class="info-box"><h2>Producto no encontrado</h2><p>Puede que ya no esté publicado.</p><a class="btn" href="catalogo.html">Ir al catálogo</a></div>';
@@ -90,7 +90,7 @@ if (error || !p) {
       <div class="cat-tag">${p.categoria ? `<a href="catalogo.html?cat=${encodeURIComponent(p.categoria.slug)}">${esc(p.categoria.nombre)}</a>` : ""}</div>
       <h1>${esc(p.nombre)}</h1>
       <span class="estado-disp ${p.disponible ? "si" : "no"}">${p.disponible ? "● Disponible para solicitar" : "● Agotado por ahora"}</span>
-      <div class="precio">${p.precio_antes ? `<span class="precio-antes">${clp(p.precio_antes)}</span> ` : ""}${clp(p.precio)}</div>
+      <div class="precio">${p.oferta_vigente && p.precio_antes ? `<span class="precio-antes">${clp(p.precio_antes)}</span> ` : ""}${clp(p.precio)}</div>
       <p>${esc(p.descripcion || "")}</p>
       <div class="acciones-ficha">
         ${p.disponible ? `

@@ -114,7 +114,7 @@ $("form-contacto").addEventListener("submit", async e => {
   const b = $("btn-enviar"); b.disabled = true; b.setAttribute("data-cargando", "true"); $("error-contacto").innerHTML = "";
   const { error } = await sb.from("mensaje_contacto").insert({ tipo: "contacto", nombre, whatsapp: wa || null, email: correo, mensaje: msj });
   b.disabled = false; b.removeAttribute("data-cargando");
-  if (error) { $("error-contacto").innerHTML = `<div class="aviso error">No pudimos enviar tu mensaje. Intenta nuevamente o escríbenos por WhatsApp.</div>`; return; }
+  if (error) { $("error-contacto").innerHTML = `<div class="aviso error">${error.code === "P0001" ? esc(error.message) + "." : "No pudimos enviar tu mensaje. Intenta nuevamente o escríbenos por WhatsApp."}</div>`; return; }
   $("confirmacion-contacto").classList.add("mostrar"); e.target.reset(); $("contador-mensaje").textContent = "0";
 });
 </script>

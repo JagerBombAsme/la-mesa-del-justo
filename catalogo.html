@@ -116,13 +116,13 @@ let productos = [], categorias = [];
 
 const [rc, rp] = await Promise.all([
   sb.from("categoria").select("id_categoria,slug,nombre").eq("activo", true).order("orden"),
-  sb.from("producto").select("id_producto,id_categoria,nombre,descripcion,precio,imagen_url,disponible").eq("activo", true).eq("en_oferta", false).order("nombre"),
+  sb.from("producto").select("id_producto,id_categoria,nombre,descripcion,precio:precio_vigente,imagen_url,disponible,oferta_vigente").eq("activo", true).order("nombre"),
 ]);
 const grid = document.getElementById("grid-productos");
 if (rc.error || rp.error) {
   grid.innerHTML = '<div class="aviso error">No pudimos cargar el catálogo. Revisa tu conexión e intenta nuevamente.</div>';
 } else {
-  categorias = rc.data; productos = rp.data;
+  categorias = rc.data; productos = rp.data.filter(p => !p.oferta_vigente);
   const grupo = document.getElementById("grupo-categorias");
   grupo.insertAdjacentHTML("beforeend", categorias.map(c =>
     `<button type="button" class="categoria" data-cat="${esc(c.slug)}" style="padding:10px 0"><h3 style="font-size:14.5px">${esc(c.nombre)}</h3></button>`).join(""));

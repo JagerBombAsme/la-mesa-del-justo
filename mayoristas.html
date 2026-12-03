@@ -99,7 +99,7 @@
 </footer>
 <script src="js/menu.js"></script>
 <script type="module">
-import { sb } from "./js/app.js";
+import { sb, esc } from "./js/app.js";
 const $ = id => document.getElementById(id);
 const v = (id, c) => { $("campo-" + id).classList.toggle("con-error", !c); return c; };
 $("form-mayoristas").addEventListener("submit", async e => {
@@ -113,7 +113,7 @@ $("form-mayoristas").addEventListener("submit", async e => {
     tipo: "mayorista", nombre: empresa, negocio: empresa, whatsapp: esTel ? contacto : null, email: esMail ? contacto : null,
     rubro: $("rubro").value, volumen: $("volumen").value, mensaje: detalle });
   b.disabled = false; b.removeAttribute("data-cargando");
-  if (error) { $("error-mayor").innerHTML = '<div class="aviso error">No pudimos enviar tu solicitud. Intenta nuevamente o escríbenos por WhatsApp.</div>'; return; }
+  if (error) { $("error-mayor").innerHTML = `<div class="aviso error">${error.code === "P0001" ? esc(error.message) + "." : "No pudimos enviar tu solicitud. Intenta nuevamente o escríbenos por WhatsApp."}</div>`; return; }
   $("confirmacion-mayor").classList.add("mostrar"); e.target.reset();
 });
 </script>
