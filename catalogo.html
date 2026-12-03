@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo — La Mesa del Justo</title>
+<meta name="description" content="Explora frutos secos, huevos y harinas. Filtra, agrega al carrito y retira en tienda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<div class="header-inner">
+<a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
+<nav class="nav-principal" id="nav-principal">
+<a href="index.html">Inicio</a>
+<a href="catalogo.html" class="activa">Tienda</a>
+<a href="ofertas.html">Ofertas</a>
+<a href="mayoristas.html">Mayoristas</a>
+<a href="historia.html">Nuestra historia</a>
+<a href="contacto.html">Contacto</a>
+</nav>
+<div class="acciones">
+<button class="icon-btn" id="abrir-carrito" aria-label="Ver carrito">🛒<span class="badge-contador hidden" id="contador-carrito">0</span></button>
+<button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+</div>
+</div>
+</header>
+
+<section class="page-banner">
+<div class="miga">Inicio / Catálogo</div>
+<h1>Catálogo de productos</h1>
+<p>Frutos secos, huevos y harinas seleccionados. Agrega al carrito y continúa a retiro en tienda cuando quieras.</p>
+</section>
+
+<div class="catalogo-layout">
+<aside class="filtros-panel">
+<div class="titulo-cat">Filtrar por</div>
+<div class="grupo">
+<h4>Categoría</h4>
+<button type="button" class="categoria" data-cat="todas" style="padding:10px 0"><h3 style="font-size:14.5px">Todos los productos</h3></button>
+<button type="button" class="categoria" data-cat="frutos-secos" style="padding:10px 0"><h3 style="font-size:14.5px">Frutos secos</h3></button>
+<button type="button" class="categoria" data-cat="huevos" style="padding:10px 0"><h3 style="font-size:14.5px">Huevos</h3></button>
+<button type="button" class="categoria" data-cat="harinas" style="padding:10px 0"><h3 style="font-size:14.5px">Harinas</h3></button>
+</div>
+<div class="grupo">
+<h4>Precio máximo</h4>
+<input type="range" id="filtro-precio" min="2000" max="15000" step="500" value="15000">
+<div class="ayuda" id="valor-precio">Hasta $15.000</div>
+</div>
+</aside>
+
+<main>
+<div class="buscador-toolbar">
+<div class="campo-buscar">
+<span>🔍</span>
+<input type="search" id="buscar-producto" placeholder="Buscar productos..." aria-label="Buscar productos">
+</div>
+<select id="orden-productos" aria-label="Ordenar productos">
+<option value="relevancia">Ordenar: relevancia</option>
+<option value="precio-asc">Precio: menor a mayor</option>
+<option value="precio-desc">Precio: mayor a menor</option>
+<option value="nombre">Nombre A–Z</option>
+</select>
+</div>
+<p class="contador-resultados" id="contador-resultados"></p>
+<div class="card-grid" id="grid-productos"></div>
+</main>
+</div>
+
+<div class="overlay-carrito" id="overlay-carrito"></div>
+<aside class="carrito-flotante" id="carrito-flotante" aria-label="Carrito de compra">
+<div class="carrito-cabecera">
+<h3 style="margin:0">Tu pedido</h3>
+<button class="carrito-cerrar" id="cerrar-carrito" aria-label="Cerrar carrito">✕</button>
+</div>
+<div class="carrito-items" id="carrito-items">
+<div class="carrito-vacio">Aún no agregas productos.<br>Explora el catálogo y arma tu pedido.</div>
+</div>
+<div class="carrito-pie">
+<div class="carrito-total"><span>Total</span><span id="carrito-total">$0</span></div>
+<button class="btn btn-bloque" id="ir-retiro" disabled>Continuar al retiro</button>
+</div>
+</aside>
+
+<footer>
+<div class="footer-grid">
+<div class="footer-brand">
+<a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
+<p>Frutos secos, huevos y alimentos seleccionados para tu hogar o negocio, con retiro en tienda el mismo día.</p>
+<div class="footer-social">
+<a href="#" aria-label="WhatsApp">💬</a>
+<a href="#" aria-label="Instagram">📷</a>
+</div>
+</div>
+<div><h4>Tienda</h4><a href="catalogo.html">Catálogo</a><a href="ofertas.html">Ofertas</a><a href="mayoristas.html">Venta mayorista</a><a href="retiro.html">Retiro en tienda</a></div>
+<div><h4>Empresa</h4><a href="historia.html">Nuestra historia</a><a href="contacto.html">Contacto</a></div>
+<div><h4>Atención</h4><p>Lun a sáb, 9:00–19:00<br>+56 9 1234 5678<br>hola@lamesadeljusto.cl</p></div>
+</div>
+<div class="footer-bottom"><span>© 2026 La Mesa del Justo. Sitio de demostración.</span><span>Retiro en tienda · Sin envíos</span></div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="site.js"></script>
+<script>
+const productos = [
+  {id:"fs1", nombre:"Mix frutos secos premium 500g", cat:"frutos-secos", precio:8990, img:"imagenes/frutos-secos.jpeg", desc:"Nueces, almendras, avellanas y pasas seleccionadas."},
+  {id:"fs2", nombre:"Almendras naturales 400g", cat:"frutos-secos", precio:7490, img:"imagenes/frutos-secos.jpeg", desc:"Almendras crudas sin sal, seleccionadas a mano."},
+  {id:"fs3", nombre:"Nueces mariposa 300g", cat:"frutos-secos", precio:6290, img:"imagenes/frutos-secos.jpeg", desc:"Nueces enteras, ideales para repostería."},
+  {id:"fs4", nombre:"Mix tropical 400g", cat:"frutos-secos", precio:5990, img:"imagenes/frutos-secos.jpeg", desc:"Maní, pasas, arándanos y coco deshidratado."},
+  {id:"hv1", nombre:"Huevos extra 30 unidades", cat:"huevos", precio:6650, img:"imagenes/huevos.jpeg", desc:"Calibre extra, formato familiar o comercial."},
+  {id:"hv2", nombre:"Huevos de campo 12 unidades", cat:"huevos", precio:3490, img:"imagenes/huevos.jpeg", desc:"Gallinas de libre pastoreo, yema intensa."},
+  {id:"hv3", nombre:"Huevos comerciales 12 unidades", cat:"huevos", precio:2390, img:"imagenes/huevos.jpeg", desc:"Formato económico para uso diario."},
+  {id:"ha1", nombre:"Harina integral 1kg", cat:"harinas", precio:3350, img:"imagenes/productos.jpeg", desc:"Molienda tradicional, ideal para pan casero."},
+  {id:"ha2", nombre:"Harina blanca sin polvos 1kg", cat:"harinas", precio:2190, img:"imagenes/productos.jpeg", desc:"Uso general para repostería y cocina."},
+  {id:"ha3", nombre:"Avena en hojuelas 500g", cat:"harinas", precio:2490, img:"imagenes/productos.jpeg", desc:"Ideal para desayunos y horneados saludables."}
+];
+
+const params = new URLSearchParams(location.search);
+let estado = {
+  cat: params.get("cat") || "todas",
+  q: params.get("q") || "",
+  precioMax: 15000,
+  orden: "relevancia"
+};
+let carrito = {};
+
+function precioTexto(v){ return formatoCLP(v); }
+
+function productosFiltrados(){
+  let lista = productos.filter(p =>
+    (estado.cat==="todas" || p.cat===estado.cat) &&
+    p.precio <= estado.precioMax &&
+    p.nombre.toLowerCase().includes(estado.q.toLowerCase())
+  );
+  if(estado.orden==="precio-asc") lista.sort((a,b)=>a.precio-b.precio);
+  if(estado.orden==="precio-desc") lista.sort((a,b)=>b.precio-a.precio);
+  if(estado.orden==="nombre") lista.sort((a,b)=>a.nombre.localeCompare(b.nombre));
+  return lista;
+}
+
+function etiquetaCategoria(cat){
+  return {"frutos-secos":"Frutos secos","huevos":"Huevos","harinas":"Harinas"}[cat] || "";
+}
+
+function render(){
+  const grid = document.getElementById("grid-productos");
+  const lista = productosFiltrados();
+  document.getElementById("contador-resultados").textContent =
+    lista.length + (lista.length===1 ? " producto encontrado" : " productos encontrados");
+
+  if(lista.length===0){
+    grid.innerHTML = '<div class="sin-resultados"><h3>No encontramos productos</h3><p>Prueba con otra palabra, otra categoría o sube el precio máximo.</p></div>';
+    return;
+  }
+
+  grid.innerHTML = lista.map(p => {
+    const cant = carrito[p.id] ? carrito[p.id].cant : 0;
+    return `
+    <div class="producto-card">
+      <img src="${p.img}" alt="${p.nombre}">
+      <div class="cat-tag">${etiquetaCategoria(p.cat)}</div>
+      <h3>${p.nombre}</h3>
+      <p class="desc">${p.desc}</p>
+      <div class="fila-precio"><span class="precio">${precioTexto(p.precio)}</span></div>
+      <div class="fila-agregar">
+        <div class="stepper">
+          <button type="button" onclick="cambiarCantidad('${p.id}',-1)" aria-label="Quitar unidad">–</button>
+          <span id="cant-${p.id}">${cant}</span>
+          <button type="button" onclick="cambiarCantidad('${p.id}',1)" aria-label="Agregar unidad">+</button>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="agregarAlCarrito('${p.id}')">Agregar</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function cambiarCantidad(id, delta){
+  const el = document.getElementById("cant-"+id);
+  let val = parseInt(el.textContent,10) + delta;
+  if(val<0) val=0;
+  el.textContent = val;
+}
+
+function agregarAlCarrito(id){
+  const cantEl = document.getElementById("cant-"+id);
+  let cant = parseInt(cantEl.textContent,10);
+  if(cant<=0) cant = 1;
+  const producto = productos.find(p=>p.id===id);
+  if(!carrito[id]) carrito[id] = {producto, cant:0};
+  carrito[id].cant = cant;
+  cantEl.textContent = cant;
+  actualizarCarrito();
+  mostrarToast(producto.nombre + " agregado al pedido");
+  const badge = document.getElementById("contador-carrito");
+  badge.classList.add("pulso");
+  setTimeout(()=>badge.classList.remove("pulso"),350);
+}
+
+function quitarDelCarrito(id){
+  delete carrito[id];
+  const cantEl = document.getElementById("cant-"+id);
+  if(cantEl) cantEl.textContent = "0";
+  actualizarCarrito();
+}
+
+function actualizarCarrito(){
+  const items = Object.values(carrito).filter(it=>it.cant>0);
+  const cont = document.getElementById("carrito-items");
+  const badge = document.getElementById("contador-carrito");
+  const totalUnidades = items.reduce((s,it)=>s+it.cant,0);
+
+  badge.textContent = totalUnidades;
+  badge.classList.toggle("hidden", totalUnidades===0);
+
+  if(items.length===0){
+    cont.innerHTML = '<div class="carrito-vacio">Aún no agregas productos.<br>Explora el catálogo y arma tu pedido.</div>';
+  } else {
+    cont.innerHTML = items.map(it => `
+      <div class="carrito-item">
+        <img src="${it.producto.img}" alt="${it.producto.nombre}">
+        <div class="info">
+          <h4>${it.producto.nombre}</h4>
+          <div>${it.cant} × ${precioTexto(it.producto.precio)}</div>
+          <button class="quitar" onclick="quitarDelCarrito('${it.producto.id}')">Quitar</button>
+        </div>
+      </div>`).join("");
+  }
+
+  const total = items.reduce((s,it)=>s+it.cant*it.producto.precio,0);
+  document.getElementById("carrito-total").textContent = precioTexto(total);
+  document.getElementById("ir-retiro").disabled = items.length===0;
+}
+
+document.getElementById("buscar-producto").value = estado.q;
+document.getElementById("buscar-producto").addEventListener("input", e=>{ estado.q = e.target.value; render(); });
+document.getElementById("orden-productos").addEventListener("change", e=>{ estado.orden = e.target.value; render(); });
+document.getElementById("filtro-precio").addEventListener("input", e=>{
+  estado.precioMax = parseInt(e.target.value,10);
+  document.getElementById("valor-precio").textContent = "Hasta " + precioTexto(estado.precioMax);
+  render();
+});
+document.querySelectorAll(".filtros-panel .categoria").forEach(btn=>{
+  if(btn.dataset.cat===estado.cat) btn.classList.add("activa");
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll(".filtros-panel .categoria").forEach(b=>b.classList.remove("activa"));
+    btn.classList.add("activa");
+    estado.cat = btn.dataset.cat;
+    render();
+  });
+});
+
+const carritoEl = document.getElementById("carrito-flotante");
+const overlayEl = document.getElementById("overlay-carrito");
+function abrirCarrito(){ carritoEl.classList.add("abierto"); overlayEl.classList.add("abierto"); }
+function cerrarCarrito(){ carritoEl.classList.remove("abierto"); overlayEl.classList.remove("abierto"); }
+document.getElementById("abrir-carrito").addEventListener("click", abrirCarrito);
+document.getElementById("cerrar-carrito").addEventListener("click", cerrarCarrito);
+overlayEl.addEventListener("click", cerrarCarrito);
+
+document.getElementById("ir-retiro").addEventListener("click", ()=>{
+  const items = Object.values(carrito).filter(it=>it.cant>0).map(it=>({
+    nombre: it.producto.nombre, cant: it.cant, precio: it.producto.precio
+  }));
+  if(items.length===0) return;
+  const datos = encodeURIComponent(JSON.stringify(items));
+  location.href = "retiro.html?pedido=" + datos;
+});
+
+render();
+</script>
+</body>
+</html>

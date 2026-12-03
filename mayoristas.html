@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Venta mayorista — La Mesa del Justo</title>
+<meta name="description" content="Formatos por volumen para almacenes, cafeterías y negocios. Solicita tu cotización.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<div class="header-inner">
+<a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
+<nav class="nav-principal" id="nav-principal">
+<a href="index.html">Inicio</a>
+<a href="catalogo.html">Tienda</a>
+<a href="ofertas.html">Ofertas</a>
+<a href="mayoristas.html" class="activa">Mayoristas</a>
+<a href="historia.html">Nuestra historia</a>
+<a href="contacto.html">Contacto</a>
+</nav>
+<div class="acciones">
+<a href="retiro.html" class="icon-btn" title="Mi pedido" aria-label="Mi pedido">🛒</a>
+<button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+</div>
+</div>
+</header>
+
+<section class="page-banner">
+<div class="miga">Inicio / Mayoristas</div>
+<h1>Venta mayorista</h1>
+<p>Formatos ideales para almacenes, cafeterías y negocios, desde pequeños pedidos hasta grandes volúmenes.</p>
+</section>
+
+<section class="content-section">
+<div class="valores-grid" style="margin-bottom:34px">
+<div class="valor"><span class="icono">📦</span><h3>Formatos flexibles</h3><p>Desde 5 kg hasta pallets completos, según tu negocio.</p></div>
+<div class="valor"><span class="icono">💰</span><h3>Precios por volumen</h3><p>Escala de descuentos según la cantidad solicitada.</p></div>
+<div class="valor"><span class="icono">🤝</span><h3>Atención dedicada</h3><p>Un ejecutivo te contacta para cerrar el pedido.</p></div>
+</div>
+
+<div class="info-box">
+<h2>Solicita tu cotización</h2>
+<p>Cuéntanos qué necesitas y te responderemos con precios y disponibilidad en menos de 24 horas hábiles.</p>
+
+<form id="form-mayoristas" novalidate>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 20px" class="grid-form">
+<div class="campo" id="campo-empresa">
+<label for="empresa">Nombre del negocio</label>
+<input id="empresa" placeholder="Ej: Almacén Los Aromos">
+<span class="error-msg">Ingresa el nombre de tu negocio.</span>
+</div>
+<div class="campo" id="campo-contacto-mayor">
+<label for="contacto-mayor">WhatsApp o correo</label>
+<input id="contacto-mayor" placeholder="+56 9 1234 5678 o correo@negocio.cl">
+<span class="error-msg">Ingresa un teléfono o correo válido.</span>
+</div>
+</div>
+
+<div class="campo">
+<label for="rubro">Tipo de negocio</label>
+<select id="rubro">
+<option>Almacén / minimarket</option>
+<option>Cafetería o restaurante</option>
+<option>Panadería o pastelería</option>
+<option>Distribuidor</option>
+<option>Otro</option>
+</select>
+</div>
+
+<div class="campo">
+<label for="volumen">Volumen mensual estimado</label>
+<select id="volumen">
+<option>Menos de 50 kg</option>
+<option>50 – 200 kg</option>
+<option>200 – 500 kg</option>
+<option>Más de 500 kg</option>
+</select>
+</div>
+
+<div class="campo" id="campo-detalle-mayor">
+<label for="detalle-mayor">Productos que te interesan</label>
+<textarea id="detalle-mayor" placeholder="Ej: frutos secos a granel, huevos de campo, harinas..."></textarea>
+<span class="error-msg">Cuéntanos qué productos necesitas.</span>
+</div>
+
+<button type="submit" class="btn btn-verde btn-bloque" id="btn-cotizar">Solicitar cotización</button>
+
+<div class="confirmacion-envio" id="confirmacion-mayor">
+<span class="icono">✓</span>
+<span>Solicitud recibida. Un ejecutivo mayorista te contactará dentro de 24 horas hábiles con tu cotización.</span>
+</div>
+</form>
+</div>
+</section>
+
+<footer>
+<div class="footer-grid">
+<div class="footer-brand">
+<a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
+<p>Frutos secos, huevos y alimentos seleccionados para tu hogar o negocio, con retiro en tienda el mismo día.</p>
+<div class="footer-social"><a href="#" aria-label="WhatsApp">💬</a><a href="#" aria-label="Instagram">📷</a></div>
+</div>
+<div><h4>Tienda</h4><a href="catalogo.html">Catálogo</a><a href="ofertas.html">Ofertas</a><a href="mayoristas.html">Venta mayorista</a><a href="retiro.html">Retiro en tienda</a></div>
+<div><h4>Empresa</h4><a href="historia.html">Nuestra historia</a><a href="contacto.html">Contacto</a></div>
+<div><h4>Atención</h4><p>Lun a sáb, 9:00–19:00<br>+56 9 1234 5678<br>hola@lamesadeljusto.cl</p></div>
+</div>
+<div class="footer-bottom"><span>© 2026 La Mesa del Justo. Sitio de demostración.</span><span>Retiro en tienda · Sin envíos</span></div>
+</footer>
+
+<script src="site.js"></script>
+<script>
+function validar(id, condicion){
+  const campo = document.getElementById("campo-"+id);
+  campo.classList.toggle("con-error", !condicion);
+  return condicion;
+}
+
+document.getElementById("form-mayoristas").addEventListener("submit", function(e){
+  e.preventDefault();
+  const form = e.target;
+  const empresa = document.getElementById("empresa").value.trim();
+  const contacto = document.getElementById("contacto-mayor").value.trim();
+  const detalle = document.getElementById("detalle-mayor").value.trim();
+
+  const contactoValido = /^[+\d][\d\s]{7,}$/.test(contacto) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contacto);
+
+  const ok1 = validar("empresa", empresa.length>1);
+  const ok2 = validar("contacto-mayor", contactoValido);
+  const ok3 = validar("detalle-mayor", detalle.length>3);
+  if(!ok1 || !ok2 || !ok3) return;
+
+  const boton = document.getElementById("btn-cotizar");
+  boton.setAttribute("data-cargando","true");
+  boton.disabled = true;
+
+  setTimeout(()=>{
+    boton.removeAttribute("data-cargando");
+    boton.disabled = false;
+    document.getElementById("confirmacion-mayor").classList.add("mostrar");
+    form.reset();
+  }, 1100);
+});
+</script>
+
+<style>@media(max-width:700px){.grid-form{grid-template-columns:1fr!important}}</style>
+</body>
+</html>

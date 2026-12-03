@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto — La Mesa del Justo</title>
+<meta name="description" content="Escríbenos por WhatsApp, correo o el formulario de contacto. Estamos disponibles para ayudarte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<div class="header-inner">
+<a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
+<nav class="nav-principal" id="nav-principal">
+<a href="index.html">Inicio</a>
+<a href="catalogo.html">Tienda</a>
+<a href="ofertas.html">Ofertas</a>
+<a href="mayoristas.html">Mayoristas</a>
+<a href="historia.html">Nuestra historia</a>
+<a href="contacto.html" class="activa">Contacto</a>
+</nav>
+<div class="acciones">
+<a href="retiro.html" class="icon-btn" title="Mi pedido" aria-label="Mi pedido">🛒</a>
+<button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+</div>
+</div>
+</header>
+
+<section class="page-banner">
+<div class="miga">Inicio / Contacto</div>
+<h1>Conversemos</h1>
+<p>Estamos disponibles para ayudarte con tu pedido, una consulta o una compra por volumen.</p>
+</section>
+
+<section class="content-section">
+<div class="catalogo-layout" style="grid-template-columns:1fr 1.3fr">
+
+<aside class="filtros-panel" style="position:static">
+<div class="titulo-cat">Otras formas de contacto</div>
+<div class="grupo">
+<h4>WhatsApp</h4>
+<p style="margin:0">+56 9 1234 5678</p>
+</div>
+<div class="grupo">
+<h4>Correo</h4>
+<p style="margin:0">hola@lamesadeljusto.cl</p>
+</div>
+<div class="grupo">
+<h4>Horario de atención</h4>
+<p style="margin:0">Lunes a sábado, 9:00 a 19:00 hrs</p>
+</div>
+<div class="grupo">
+<h4>Retiro en tienda</h4>
+<p style="margin:0">Av. Los Almendros 482, Santiago</p>
+</div>
+</aside>
+
+<div class="info-box">
+<h2>Envíanos un mensaje</h2>
+<p>Responde este formulario y te contactaremos a la brevedad por el medio que prefieras.</p>
+
+<form id="form-contacto" novalidate>
+<div class="campo" id="campo-nombre-c">
+<label for="nombre-c">Nombre</label>
+<input id="nombre-c" placeholder="Tu nombre completo" autocomplete="name">
+<span class="error-msg">Ingresa tu nombre.</span>
+</div>
+
+<div class="campo" id="campo-whatsapp-c">
+<label for="whatsapp-c">WhatsApp</label>
+<input id="whatsapp-c" placeholder="+56 9 1234 5678" inputmode="tel" autocomplete="tel">
+<span class="ayuda">Opcional si prefieres que te contactemos por correo.</span>
+<span class="error-msg">Ingresa un número válido, ej: +56 9 1234 5678.</span>
+</div>
+
+<div class="campo" id="campo-correo-c">
+<label for="correo-c">Correo</label>
+<input id="correo-c" type="email" placeholder="tucorreo@ejemplo.cl" autocomplete="email">
+<span class="error-msg">Ingresa un correo válido.</span>
+</div>
+
+<div class="campo" id="campo-mensaje-c">
+<label for="mensaje-c">Mensaje</label>
+<textarea id="mensaje-c" maxlength="400" placeholder="Cuéntanos en qué te podemos ayudar"></textarea>
+<span class="error-msg">Escribe al menos 10 caracteres.</span>
+</div>
+<div class="contador-caracteres"><span id="contador-mensaje">0</span>/400</div>
+
+<button type="submit" class="btn btn-bloque" id="btn-enviar">Enviar consulta</button>
+
+<div class="confirmacion-envio" id="confirmacion-contacto">
+<span class="icono">✓</span>
+<span>Mensaje enviado. Te responderemos dentro de las próximas horas hábiles.</span>
+</div>
+</form>
+</div>
+
+</div>
+</section>
+
+<footer>
+<div class="footer-grid">
+<div class="footer-brand">
+<a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
+<p>Frutos secos, huevos y alimentos seleccionados para tu hogar o negocio, con retiro en tienda el mismo día.</p>
+<div class="footer-social"><a href="#" aria-label="WhatsApp">💬</a><a href="#" aria-label="Instagram">📷</a></div>
+</div>
+<div><h4>Tienda</h4><a href="catalogo.html">Catálogo</a><a href="ofertas.html">Ofertas</a><a href="mayoristas.html">Venta mayorista</a><a href="retiro.html">Retiro en tienda</a></div>
+<div><h4>Empresa</h4><a href="historia.html">Nuestra historia</a><a href="contacto.html">Contacto</a></div>
+<div><h4>Atención</h4><p>Lun a sáb, 9:00–19:00<br>+56 9 1234 5678<br>hola@lamesadeljusto.cl</p></div>
+</div>
+<div class="footer-bottom"><span>© 2026 La Mesa del Justo. Sitio de demostración.</span><span>Retiro en tienda · Sin envíos</span></div>
+</footer>
+
+<script src="site.js"></script>
+<script>
+const mensajeEl = document.getElementById("mensaje-c");
+mensajeEl.addEventListener("input", ()=>{
+  document.getElementById("contador-mensaje").textContent = mensajeEl.value.length;
+});
+
+function validar(id, condicion){
+  document.getElementById("campo-"+id).classList.toggle("con-error", !condicion);
+  return condicion;
+}
+
+document.getElementById("form-contacto").addEventListener("submit", function(e){
+  e.preventDefault();
+  const form = e.target;
+  const nombre = document.getElementById("nombre-c").value.trim();
+  const whatsapp = document.getElementById("whatsapp-c").value.trim();
+  const correo = document.getElementById("correo-c").value.trim();
+  const mensaje = document.getElementById("mensaje-c").value.trim();
+
+  const whatsappValido = whatsapp==="" || /^[+\d][\d\s]{7,}$/.test(whatsapp);
+  const correoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
+
+  const ok1 = validar("nombre-c", nombre.length>1);
+  const ok2 = validar("whatsapp-c", whatsappValido);
+  const ok3 = validar("correo-c", correoValido);
+  const ok4 = validar("mensaje-c", mensaje.length>=10);
+  if(!ok1 || !ok2 || !ok3 || !ok4) return;
+
+  const boton = document.getElementById("btn-enviar");
+  boton.setAttribute("data-cargando","true");
+  boton.disabled = true;
+
+  setTimeout(()=>{
+    boton.removeAttribute("data-cargando");
+    boton.disabled = false;
+    document.getElementById("confirmacion-contacto").classList.add("mostrar");
+    form.reset();
+    document.getElementById("contador-mensaje").textContent = "0";
+  }, 1100);
+});
+</script>
+</body>
+</html>
