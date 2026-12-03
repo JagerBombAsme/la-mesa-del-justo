@@ -7,7 +7,7 @@
 <title>Panel administrativo — La Mesa del Justo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="admin.css">
 </head>
@@ -16,7 +16,7 @@
 <!-- ============ Inicio de sesión ============ -->
 <section id="vista-login" class="login-wrap hidden">
 <div class="login-card">
-<a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
+<a href="index.html" class="brand">La Mesa del Justo</a>
 <h1>Panel administrativo</h1>
 <p>Ingresa con la cuenta de administrador entregada por el negocio.</p>
 <form id="form-login" novalidate>
@@ -33,15 +33,15 @@
 <!-- ============ Panel ============ -->
 <div id="vista-panel" class="panel-wrap hidden">
 <aside class="sidebar">
-<a href="index.html" class="brand" target="_blank" rel="noopener">La Mesa <span>del Justo</span></a>
+<a href="index.html" class="brand" target="_blank" rel="noopener">La Mesa del Justo</a>
 <div class="usuario"><span class="avatar" id="avatar">A</span><div><b id="nombre-admin">Administrador</b><small>Administrador</small></div></div>
 <nav id="menu-admin">
-<button data-vista="inicio" class="activo">🏠 Inicio</button>
-<button data-vista="productos">📦 Productos</button>
-<button data-vista="categorias">🗂️ Categorías</button>
-<button data-vista="pedidos">🧾 Pedidos <span class="pill" id="pill-pedidos"></span></button>
-<button data-vista="mensajes">✉️ Mensajes <span class="pill" id="pill-mensajes"></span></button>
-<button data-vista="configuracion">⚙️ Configuración</button>
+<button data-vista="inicio" class="activo">Inicio</button>
+<button data-vista="productos">Productos</button>
+<button data-vista="categorias">Categorías</button>
+<button data-vista="pedidos">Pedidos <span class="pill" id="pill-pedidos"></span></button>
+<button data-vista="mensajes">Mensajes <span class="pill" id="pill-mensajes"></span></button>
+<button data-vista="configuracion">Configuración</button>
 </nav>
 <button class="btn-link salir" id="btn-salir">Cerrar sesión</button>
 </aside>
@@ -49,7 +49,7 @@
 <main class="contenido">
 <!-- Inicio -->
 <section data-seccion="inicio">
-<div class="kicker">Resumen</div><h1>Hola 👋</h1>
+<h1>Hola</h1>
 <div class="kpis" id="kpis"></div>
 <h2>Pedidos por atender</h2>
 <div id="inicio-pedidos"></div>
@@ -57,7 +57,7 @@
 
 <!-- Productos -->
 <section data-seccion="productos" class="hidden">
-<div class="cabecera-seccion"><div><div class="kicker">Catálogo</div><h1>Productos</h1><p>Administra lo que aparece en el catálogo y en ofertas.</p></div>
+<div class="cabecera-seccion"><div><h1>Productos</h1><p>Administra lo que aparece en el catálogo y en ofertas.</p></div>
 <button class="btn" id="nuevo-producto">+ Nuevo producto</button></div>
 <div class="barra-filtros">
 <input type="search" id="f-prod-texto" placeholder="Buscar por nombre…" aria-label="Buscar producto">
@@ -70,7 +70,7 @@
 
 <!-- Categorías -->
 <section data-seccion="categorias" class="hidden">
-<div class="cabecera-seccion"><div><div class="kicker">Catálogo</div><h1>Categorías</h1><p>Ordenan el catálogo y los filtros del sitio.</p></div></div>
+<div class="cabecera-seccion"><div><h1>Categorías</h1><p>Ordenan el catálogo y los filtros del sitio.</p></div></div>
 <form id="form-categoria" class="fila-form">
 <input id="cat-nombre" placeholder="Nombre de la nueva categoría" maxlength="100" aria-label="Nombre de la categoría">
 <input id="cat-desc" placeholder="Descripción corta (opcional)" maxlength="200" aria-label="Descripción">
@@ -81,7 +81,7 @@
 
 <!-- Pedidos -->
 <section data-seccion="pedidos" class="hidden">
-<div class="cabecera-seccion"><div><div class="kicker">Gestión</div><h1>Pedidos</h1><p>Revisa y acompaña cada solicitud hasta su entrega.</p></div>
+<div class="cabecera-seccion"><div><h1>Pedidos</h1><p>Revisa y acompaña cada solicitud hasta su entrega.</p></div>
 <button class="btn btn-outline" id="recargar-pedidos">↻ Actualizar</button></div>
 <div class="tabs" id="tabs-pedidos">
 <button data-grupo="todos" class="activo">Todos</button>
@@ -99,14 +99,14 @@
 
 <!-- Mensajes -->
 <section data-seccion="mensajes" class="hidden">
-<div class="cabecera-seccion"><div><div class="kicker">Contacto</div><h1>Mensajes y cotizaciones</h1><p>Lo que llega desde los formularios de Contacto y Mayoristas.</p></div></div>
+<div class="cabecera-seccion"><div><h1>Mensajes y cotizaciones</h1><p>Lo que llega desde los formularios de Contacto y Mayoristas.</p></div></div>
 <div class="tabs" id="tabs-mensajes"><button data-tipo="" class="activo">Todos</button><button data-tipo="contacto">Contacto</button><button data-tipo="mayorista">Mayoristas</button></div>
 <div id="lista-mensajes"></div>
 </section>
 
 <!-- Configuración -->
 <section data-seccion="configuracion" class="hidden">
-<div class="cabecera-seccion"><div><div class="kicker">Sitio</div><h1>Configuración</h1><p>Datos de contacto, redes sociales, horarios de retiro y vigencia de ofertas.</p></div></div>
+<div class="cabecera-seccion"><div><h1>Configuración</h1><p>Datos de contacto, redes sociales, horarios de retiro y vigencia de ofertas.</p></div></div>
 <form id="form-config" class="tarjeta"></form>
 <form id="form-pass" class="tarjeta" novalidate>
 <h2>Cambiar mi contraseña</h2>

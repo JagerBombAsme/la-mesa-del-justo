@@ -3,207 +3,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Catálogo — La Mesa del Justo</title>
-<meta name="description" content="Explora frutos secos, huevos y harinas. Filtra, agrega a tu pedido y retira en tienda.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Productos — La Mesa del Justo</title>
+<meta name="description" content="Frutos secos, huevos y harinas. Filtra por categoría y precio, y agrega a tu pedido para retirar en el local.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 
 </head>
 <body>
 <header>
+<div class="letrero">
 <div class="header-inner">
-<a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
-<nav class="nav-principal" id="nav-principal">
+<a href="index.html" class="brand">La Mesa del Justo<small>Alimentos saludables</small></a>
+<div class="acciones">
+<a class="enlace-red" data-ig href="contacto.html" target="_blank" rel="noopener">Instagram</a>
+<a class="enlace-red" data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener">WhatsApp</a>
+<button class="boton-carrito" data-abrir-carrito aria-label="Ver mi pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><span>Mi pedido</span><span class="badge-contador hidden">0</span></button>
+<button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-principal">Menú</button>
+</div>
+</div>
+</div>
+<div class="toldo">
+<nav class="nav-principal" id="nav-principal" aria-label="Secciones">
 <a href="index.html">Inicio</a>
-<a href="catalogo.html" class="activa">Tienda</a>
+<a href="catalogo.html" class="activa" aria-current="page">Productos</a>
 <a href="ofertas.html">Ofertas</a>
 <a href="mayoristas.html">Mayoristas</a>
-<a href="historia.html">Nuestra historia</a>
+<a href="historia.html">El local</a>
 <a href="contacto.html">Contacto</a>
 </nav>
-<div class="acciones">
-<div class="social-head">
-<a class="icon-btn" data-ig href="contacto.html" target="_blank" rel="noopener" aria-label="Instagram de La Mesa del Justo" title="Instagram">📷</a>
-<a class="icon-btn" data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener" aria-label="WhatsApp de La Mesa del Justo" title="WhatsApp">💬</a>
-</div>
-<button class="icon-btn" data-abrir-carrito aria-label="Ver mi pedido" title="Mi pedido">🛒<span class="badge-contador hidden">0</span></button>
-<button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
-</div>
 </div>
 </header>
+<main>
 
-<section class="page-banner">
-<div class="miga">Inicio / Catálogo</div>
-<h1>Catálogo de productos</h1>
-<p>Frutos secos, huevos y harinas seleccionados. Agrega a tu pedido y continúa al retiro en tienda cuando quieras.</p>
-</section>
+<section class="page-banner"><div class="contenedor">
+<h1>Productos</h1>
+<p>Precios del local. Agrega lo que necesites y confirma tu pedido para retirarlo.</p>
+</div></section>
 
-<div class="catalogo-layout">
-<aside class="filtros-panel">
-<div class="titulo-cat">Filtrar por</div>
-<div class="grupo" id="grupo-categorias">
-<h4>Categoría</h4>
-<button type="button" class="categoria" data-cat="todas" style="padding:10px 0"><h3 style="font-size:14.5px">Todos los productos</h3></button>
-</div>
-<div class="grupo">
-<h4><label for="filtro-precio">Precio máximo</label></h4>
-<input type="range" id="filtro-precio" min="1000" max="30000" step="500" value="30000">
-<div class="ayuda" id="valor-precio">Hasta $30.000</div>
-</div>
-<div class="grupo">
-<h4>Disponibilidad</h4>
+<div class="contenedor">
+<div class="barra-catalogo">
+<div><span class="etiqueta" id="lbl-cat">Categoría</span><div class="chips" id="grupo-categorias" role="group" aria-labelledby="lbl-cat"><button type="button" class="chip" data-cat="todas">Todas</button></div></div>
+<div class="buscar"><label class="etiqueta" for="buscar-producto">Buscar</label><input type="search" id="buscar-producto" placeholder="Nombre o descripción"></div>
+<div class="rango"><label class="etiqueta" for="filtro-precio">Precio hasta <span id="valor-precio">$30.000</span></label><input type="range" id="filtro-precio" min="1000" max="30000" step="500" value="30000"></div>
+<div><label class="etiqueta" for="orden-productos">Ordenar</label><select id="orden-productos"><option value="relevancia">Disponibles primero</option><option value="precio-asc">Precio: menor a mayor</option><option value="precio-desc">Precio: mayor a menor</option><option value="nombre">Nombre A–Z</option></select></div>
 <label class="filtro-check"><input type="checkbox" id="solo-disponibles"> Solo disponibles</label>
 </div>
-</aside>
-
-<main>
-<div class="buscador-toolbar">
-<div class="campo-buscar">
-<span>🔍</span>
-<input type="search" id="buscar-producto" placeholder="Buscar productos..." aria-label="Buscar productos">
-</div>
-<select id="orden-productos" aria-label="Ordenar productos">
-<option value="relevancia">Ordenar: relevancia</option>
-<option value="precio-asc">Precio: menor a mayor</option>
-<option value="precio-desc">Precio: mayor a menor</option>
-<option value="nombre">Nombre A–Z</option>
-</select>
-</div>
 <p class="contador-resultados" id="contador-resultados" aria-live="polite"></p>
-<div class="card-grid" id="grid-productos"><div class="cargando">Cargando catálogo…</div></div>
-</main>
+<div class="grid-productos" id="grid-productos"><p class="cargando">Cargando productos…</p></div>
+<div style="height:60px"></div>
 </div>
 
+</main>
 <footer>
 <div class="footer-grid">
-<div class="footer-brand">
-<a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
-<p>Frutos secos, huevos y alimentos seleccionados para tu hogar o negocio, con retiro en tienda.</p>
-<div class="footer-social">
-<a data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
-<a data-ig href="contacto.html" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
-</div>
+<div>
+<a href="index.html" class="brand">La Mesa del Justo</a>
+<p>Frutos secos, huevos, harinas y productos de almacén. Pide en línea y retira en el local.</p>
 </div>
 <div>
-<h4>Tienda</h4>
-<a href="catalogo.html">Catálogo</a>
+<h4>Comprar</h4>
+<a href="catalogo.html">Productos</a>
 <a href="ofertas.html">Ofertas</a>
-<a href="mayoristas.html">Venta mayorista</a>
-<a href="retiro.html">Mi pedido y retiro</a>
+<a href="mayoristas.html">Compras por volumen</a>
+<a href="retiro.html">Mi pedido</a>
 </div>
 <div>
-<h4>Empresa</h4>
-<a href="historia.html">Nuestra historia</a>
-<a href="contacto.html">Contacto</a>
+<h4>Contacto</h4>
+<a data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener">WhatsApp</a>
+<a data-ig href="contacto.html" target="_blank" rel="noopener">Instagram</a>
+<a href="contacto.html">Escribir un mensaje</a>
 <a href="admin.html">Acceso administrador</a>
 </div>
 <div>
-<h4>Atención</h4>
-<p><span data-cfg="horario">Lunes a sábado, 9:00 a 19:00 hrs</span><br><span data-cfg="telefono">+56 9 1234 5678</span><br><span data-cfg="email">hola@lamesadeljusto.cl</span><br><span data-cfg="direccion">Av. Los Almendros 482, Santiago</span></p>
+<h4>El local</h4>
+<p><span data-cfg="direccion">Dirección por confirmar</span><br><span data-cfg="horario">Horario por confirmar</span><br><span data-cfg="telefono"></span><br><span data-cfg="email"></span></p>
 </div>
 </div>
-<div class="footer-bottom">
-<span>© 2026 La Mesa del Justo SpA</span>
-<span>Retiro en tienda · Pago al retirar</span>
-</div>
+<div class="footer-bottom">© 2026 La Mesa del Justo SpA. Retiro en el local y pago al retirar.</div>
 </footer>
 <script src="js/menu.js"></script>
 <script type="module">
-import { sb, esc, clp, imgSrc, carrito, agregar } from "./js/app.js";
+import { sb, esc, clp, carrito, tarjetaProducto, activarTarjetas } from "./js/app.js";
 const params = new URLSearchParams(location.search);
 const estado = { cat: params.get("cat") || "todas", q: params.get("q") || "", precioMax: 30000, orden: "relevancia", soloDisp: false };
 let productos = [], categorias = [];
-
+const grid = document.getElementById("grid-productos");
 const [rc, rp] = await Promise.all([
   sb.from("categoria").select("id_categoria,slug,nombre").eq("activo", true).order("orden"),
-  sb.from("producto").select("id_producto,id_categoria,nombre,descripcion,precio,imagen_url,disponible").eq("activo", true).eq("en_oferta", false).order("nombre"),
+  sb.from("producto").select("id_producto,id_categoria,nombre,descripcion,precio,precio_antes,imagen_url,disponible").eq("activo", true).eq("en_oferta", false).order("nombre"),
 ]);
-const grid = document.getElementById("grid-productos");
 if (rc.error || rp.error) {
-  grid.innerHTML = '<div class="aviso error">No pudimos cargar el catálogo. Revisa tu conexión e intenta nuevamente.</div>';
+  grid.innerHTML = '<div class="aviso error">No se pudo cargar el catálogo. Revisa tu conexión y recarga la página.</div>';
 } else {
   categorias = rc.data; productos = rp.data;
   const grupo = document.getElementById("grupo-categorias");
-  grupo.insertAdjacentHTML("beforeend", categorias.map(c =>
-    `<button type="button" class="categoria" data-cat="${esc(c.slug)}" style="padding:10px 0"><h3 style="font-size:14.5px">${esc(c.nombre)}</h3></button>`).join(""));
-  grupo.querySelectorAll(".categoria").forEach(btn => {
-    if (btn.dataset.cat === estado.cat) btn.classList.add("activa");
-    btn.addEventListener("click", () => {
-      grupo.querySelectorAll(".categoria").forEach(b => b.classList.remove("activa"));
-      btn.classList.add("activa"); estado.cat = btn.dataset.cat; render();
-    });
-  });
-  render();
+  grupo.insertAdjacentHTML("beforeend", categorias.map(c => `<button type="button" class="chip" data-cat="${esc(c.slug)}">${esc(c.nombre)}</button>`).join(""));
+  const marcar = () => grupo.querySelectorAll(".chip").forEach(b => { const a = b.dataset.cat === estado.cat; b.classList.toggle("activa", a); b.setAttribute("aria-pressed", a); });
+  grupo.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; estado.cat = b.dataset.cat; marcar(); render(); });
+  marcar(); render();
+  activarTarjetas(grid, () => productos, render);
+  document.addEventListener("carrito:cambio", render);
 }
-
-function catDe(p) { return categorias.find(c => c.id_categoria === p.id_categoria); }
-
+const catDe = p => categorias.find(c => c.id_categoria === p.id_categoria);
 function filtrados() {
   const q = estado.q.trim().toLowerCase();
-  let l = productos.filter(p =>
-    (estado.cat === "todas" || catDe(p)?.slug === estado.cat) &&
-    p.precio <= estado.precioMax &&
-    (!estado.soloDisp || p.disponible) &&
-    (p.nombre.toLowerCase().includes(q) || (p.descripcion || "").toLowerCase().includes(q)));
+  const l = productos.filter(p => (estado.cat === "todas" || catDe(p)?.slug === estado.cat) && p.precio <= estado.precioMax &&
+    (!estado.soloDisp || p.disponible) && (p.nombre.toLowerCase().includes(q) || (p.descripcion || "").toLowerCase().includes(q)));
   if (estado.orden === "precio-asc") l.sort((a, b) => a.precio - b.precio);
   if (estado.orden === "precio-desc") l.sort((a, b) => b.precio - a.precio);
   if (estado.orden === "nombre") l.sort((a, b) => a.nombre.localeCompare(b.nombre));
   if (estado.orden === "relevancia") l.sort((a, b) => Number(b.disponible) - Number(a.disponible));
   return l;
 }
-
 function render() {
   const l = filtrados();
-  document.getElementById("contador-resultados").textContent = l.length + (l.length === 1 ? " producto encontrado" : " productos encontrados");
-  if (!l.length) {
-    grid.innerHTML = '<div class="sin-resultados"><h3>No encontramos productos</h3><p>Prueba con otra palabra, otra categoría o sube el precio máximo.</p></div>';
-    return;
-  }
-  grid.innerHTML = l.map(p => {
-    const cant = carrito.cantidad(p.id_producto);
-    return `
-    <div class="producto-card${p.disponible ? "" : " agotado"}">
-      <a href="producto.html?id=${p.id_producto}"><img src="${esc(imgSrc(p.imagen_url))}" alt="${esc(p.nombre)}" loading="lazy"></a>
-      <div class="cat-tag">${esc(catDe(p)?.nombre || "")}</div>
-      <h3>${esc(p.nombre)}</h3>
-      <span class="estado-disp ${p.disponible ? "si" : "no"}">${p.disponible ? "● Disponible" : "● Agotado"}</span>
-      <p class="desc">${esc(p.descripcion || "")}</p>
-      <div class="fila-precio"><span class="precio">${clp(p.precio)}</span><a class="ver" href="producto.html?id=${p.id_producto}">Ver detalle</a></div>
-      <div class="fila-agregar">
-        ${p.disponible ? (cant > 0 ? `
-        <div class="stepper">
-          <button type="button" data-id="${p.id_producto}" data-acc="menos" aria-label="Quitar una unidad">–</button>
-          <span>${cant}</span>
-          <button type="button" data-id="${p.id_producto}" data-acc="mas" aria-label="Agregar una unidad">+</button>
-        </div>
-        <button type="button" class="btn btn-sm btn-outline" onclick="abrirCarrito()">En tu pedido ✓</button>`
-        : `<button type="button" class="btn btn-sm btn-bloque" data-id="${p.id_producto}" data-acc="agregar">Agregar al pedido</button>`)
-        : `<button type="button" class="btn btn-sm btn-bloque" disabled>Sin stock por ahora</button>`}
-      </div>
-    </div>`;
-  }).join("");
+  document.getElementById("contador-resultados").textContent = l.length === 1 ? "1 producto" : l.length + " productos";
+  grid.innerHTML = l.length ? l.map(p => tarjetaProducto(p, { categoria: catDe(p)?.nombre || "", cantidad: carrito.cantidad(p.id_producto) })).join("")
+    : '<div class="sin-resultados"><h3>Sin resultados</h3><p>Cambia la categoría, sube el precio máximo o busca otra palabra.</p></div>';
 }
-
-grid.addEventListener("click", e => {
-  const b = e.target.closest("button[data-acc]");
-  if (!b) return;
-  const id = b.dataset.id, p = productos.find(x => String(x.id_producto) === id);
-  if (b.dataset.acc === "agregar") agregar(id, 1, p.nombre);
-  if (b.dataset.acc === "mas") carrito.sumar(id, 1);
-  if (b.dataset.acc === "menos") carrito.sumar(id, -1);
-  render();
-});
-document.addEventListener("carrito:cambio", render);
-
 const buscar = document.getElementById("buscar-producto");
 buscar.value = estado.q;
 buscar.addEventListener("input", e => { estado.q = e.target.value; render(); });
 document.getElementById("orden-productos").addEventListener("change", e => { estado.orden = e.target.value; render(); });
 document.getElementById("solo-disponibles").addEventListener("change", e => { estado.soloDisp = e.target.checked; render(); });
 document.getElementById("filtro-precio").addEventListener("input", e => {
-  estado.precioMax = parseInt(e.target.value, 10);
-  document.getElementById("valor-precio").textContent = "Hasta " + clp(estado.precioMax);
-  render();
+  estado.precioMax = parseInt(e.target.value, 10); document.getElementById("valor-precio").textContent = clp(estado.precioMax); render();
 });
 </script>
 </body>

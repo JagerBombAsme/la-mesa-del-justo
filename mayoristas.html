@@ -3,99 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Venta mayorista — La Mesa del Justo</title>
-<meta name="description" content="Formatos por volumen para almacenes, cafeterías y negocios.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Compras por volumen — La Mesa del Justo</title>
+<meta name="description" content="Cotización de frutos secos, huevos y harinas para negocios.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 
 </head>
 <body>
 <header>
+<div class="letrero">
 <div class="header-inner">
-<a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
-<nav class="nav-principal" id="nav-principal">
+<a href="index.html" class="brand">La Mesa del Justo<small>Alimentos saludables</small></a>
+<div class="acciones">
+<a class="enlace-red" data-ig href="contacto.html" target="_blank" rel="noopener">Instagram</a>
+<a class="enlace-red" data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener">WhatsApp</a>
+<button class="boton-carrito" data-abrir-carrito aria-label="Ver mi pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><span>Mi pedido</span><span class="badge-contador hidden">0</span></button>
+<button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-principal">Menú</button>
+</div>
+</div>
+</div>
+<div class="toldo">
+<nav class="nav-principal" id="nav-principal" aria-label="Secciones">
 <a href="index.html">Inicio</a>
-<a href="catalogo.html">Tienda</a>
+<a href="catalogo.html">Productos</a>
 <a href="ofertas.html">Ofertas</a>
-<a href="mayoristas.html" class="activa">Mayoristas</a>
-<a href="historia.html">Nuestra historia</a>
+<a href="mayoristas.html" class="activa" aria-current="page">Mayoristas</a>
+<a href="historia.html">El local</a>
 <a href="contacto.html">Contacto</a>
 </nav>
-<div class="acciones">
-<div class="social-head">
-<a class="icon-btn" data-ig href="contacto.html" target="_blank" rel="noopener" aria-label="Instagram de La Mesa del Justo" title="Instagram">📷</a>
-<a class="icon-btn" data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener" aria-label="WhatsApp de La Mesa del Justo" title="WhatsApp">💬</a>
-</div>
-<button class="icon-btn" data-abrir-carrito aria-label="Ver mi pedido" title="Mi pedido">🛒<span class="badge-contador hidden">0</span></button>
-<button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
-</div>
 </div>
 </header>
+<main>
 
-<section class="page-banner">
-<div class="miga">Inicio / Mayoristas</div>
-<h1>Venta mayorista</h1>
-<p>Formatos ideales para almacenes, cafeterías y negocios, desde pequeños pedidos hasta grandes volúmenes.</p>
-</section>
-
-<section class="content-section">
-<div class="valores-grid" style="margin-bottom:34px">
-<div class="valor"><span class="icono">📦</span><h3>Formatos flexibles</h3><p>Desde 5 kg hasta pallets completos, según tu negocio.</p></div>
-<div class="valor"><span class="icono">💰</span><h3>Precios por volumen</h3><p>Escala de descuentos según la cantidad solicitada.</p></div>
-<div class="valor"><span class="icono">🤝</span><h3>Atención dedicada</h3><p>Te contactamos para cerrar el pedido.</p></div>
+<section class="page-banner"><div class="contenedor">
+<h1>Compras por volumen</h1>
+<p>Para almacenes, cafeterías, panaderías y otros negocios. Cuéntanos qué productos y cantidades necesitas y te enviamos precio y disponibilidad.</p>
+</div></section>
+<div class="contenedor dos-columnas">
+<div>
+<h2>Qué incluir</h2>
+<p>Para cotizar más rápido, indica los productos, la cantidad aproximada por mes y cada cuánto comprarías. El precio depende del volumen y del stock del momento.</p>
+<p>También puedes escribirnos directo por <a data-wa="Hola, quiero cotizar compras por volumen" href="contacto.html" target="_blank" rel="noopener">WhatsApp</a>.</p>
 </div>
-
-<div class="info-box">
-<h2>Solicita tu cotización</h2>
-<p>Cuéntanos qué necesitas y te responderemos con precios y disponibilidad en menos de 24 horas hábiles.</p>
 <form id="form-mayoristas" novalidate>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 20px" class="grid-form">
-<div class="campo" id="campo-empresa"><label for="empresa">Nombre del negocio</label><input id="empresa" placeholder="Ej: Almacén Los Aromos" maxlength="150"><span class="error-msg">Ingresa el nombre de tu negocio.</span></div>
-<div class="campo" id="campo-contacto-mayor"><label for="contacto-mayor">WhatsApp o correo</label><input id="contacto-mayor" placeholder="+56 9 1234 5678 o correo@negocio.cl" maxlength="150"><span class="error-msg">Ingresa un teléfono o correo válido.</span></div>
+<h2>Pedir cotización</h2>
+<div class="grid-form">
+<div class="campo" id="campo-empresa"><label for="empresa">Nombre del negocio</label><input id="empresa" maxlength="150"><span class="error-msg">Escribe el nombre del negocio.</span></div>
+<div class="campo" id="campo-contacto-mayor"><label for="contacto-mayor">WhatsApp o correo</label><input id="contacto-mayor" maxlength="150"><span class="error-msg">Escribe un teléfono o un correo válido.</span></div>
+<div class="campo"><label for="rubro">Tipo de negocio</label><select id="rubro"><option>Almacén o minimarket</option><option>Cafetería o restaurante</option><option>Panadería o pastelería</option><option>Distribuidor</option><option>Otro</option></select></div>
+<div class="campo"><label for="volumen">Cantidad mensual aproximada</label><select id="volumen"><option>Menos de 50 kg</option><option>50 a 200 kg</option><option>200 a 500 kg</option><option>Más de 500 kg</option></select></div>
 </div>
-<div class="campo"><label for="rubro">Tipo de negocio</label><select id="rubro"><option>Almacén / minimarket</option><option>Cafetería o restaurante</option><option>Panadería o pastelería</option><option>Distribuidor</option><option>Otro</option></select></div>
-<div class="campo"><label for="volumen">Volumen mensual estimado</label><select id="volumen"><option>Menos de 50 kg</option><option>50 – 200 kg</option><option>200 – 500 kg</option><option>Más de 500 kg</option></select></div>
-<div class="campo" id="campo-detalle-mayor"><label for="detalle-mayor">Productos que te interesan</label><textarea id="detalle-mayor" maxlength="1000" placeholder="Ej: frutos secos a granel, huevos de campo, harinas..."></textarea><span class="error-msg">Cuéntanos qué productos necesitas.</span></div>
+<div class="campo" id="campo-detalle-mayor"><label for="detalle-mayor">Productos y cantidades</label><textarea id="detalle-mayor" maxlength="1000" placeholder="Por ejemplo: 10 kg de almendras y 20 bandejas de huevos al mes"></textarea><span class="error-msg">Indica qué productos necesitas.</span></div>
 <div id="error-mayor"></div>
-<button type="submit" class="btn btn-verde btn-bloque" id="btn-cotizar">Solicitar cotización</button>
-<div class="confirmacion-envio" id="confirmacion-mayor"><span class="icono">✓</span><span>Solicitud recibida. Te contactaremos dentro de 24 horas hábiles con tu cotización.</span></div>
+<button type="submit" class="btn" id="btn-cotizar">Enviar solicitud</button>
+<div class="confirmacion-envio" id="confirmacion-mayor" role="status">Solicitud enviada. Te contactaremos con la cotización.</div>
 </form>
 </div>
-</section>
-<style>@media(max-width:700px){.grid-form{grid-template-columns:1fr!important}}</style>
 
+</main>
 <footer>
 <div class="footer-grid">
-<div class="footer-brand">
-<a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
-<p>Frutos secos, huevos y alimentos seleccionados para tu hogar o negocio, con retiro en tienda.</p>
-<div class="footer-social">
-<a data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
-<a data-ig href="contacto.html" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
-</div>
+<div>
+<a href="index.html" class="brand">La Mesa del Justo</a>
+<p>Frutos secos, huevos, harinas y productos de almacén. Pide en línea y retira en el local.</p>
 </div>
 <div>
-<h4>Tienda</h4>
-<a href="catalogo.html">Catálogo</a>
+<h4>Comprar</h4>
+<a href="catalogo.html">Productos</a>
 <a href="ofertas.html">Ofertas</a>
-<a href="mayoristas.html">Venta mayorista</a>
-<a href="retiro.html">Mi pedido y retiro</a>
+<a href="mayoristas.html">Compras por volumen</a>
+<a href="retiro.html">Mi pedido</a>
 </div>
 <div>
-<h4>Empresa</h4>
-<a href="historia.html">Nuestra historia</a>
-<a href="contacto.html">Contacto</a>
+<h4>Contacto</h4>
+<a data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener">WhatsApp</a>
+<a data-ig href="contacto.html" target="_blank" rel="noopener">Instagram</a>
+<a href="contacto.html">Escribir un mensaje</a>
 <a href="admin.html">Acceso administrador</a>
 </div>
 <div>
-<h4>Atención</h4>
-<p><span data-cfg="horario">Lunes a sábado, 9:00 a 19:00 hrs</span><br><span data-cfg="telefono">+56 9 1234 5678</span><br><span data-cfg="email">hola@lamesadeljusto.cl</span><br><span data-cfg="direccion">Av. Los Almendros 482, Santiago</span></p>
+<h4>El local</h4>
+<p><span data-cfg="direccion">Dirección por confirmar</span><br><span data-cfg="horario">Horario por confirmar</span><br><span data-cfg="telefono"></span><br><span data-cfg="email"></span></p>
 </div>
 </div>
-<div class="footer-bottom">
-<span>© 2026 La Mesa del Justo SpA</span>
-<span>Retiro en tienda · Pago al retirar</span>
-</div>
+<div class="footer-bottom">© 2026 La Mesa del Justo SpA. Retiro en el local y pago al retirar.</div>
 </footer>
 <script src="js/menu.js"></script>
 <script type="module">
@@ -109,11 +100,10 @@ $("form-mayoristas").addEventListener("submit", async e => {
   const ok = [v("empresa", empresa.length > 1), v("contacto-mayor", esTel || esMail), v("detalle-mayor", detalle.length > 3)].every(Boolean);
   if (!ok) return;
   const b = $("btn-cotizar"); b.disabled = true; b.setAttribute("data-cargando", "true"); $("error-mayor").innerHTML = "";
-  const { error } = await sb.from("mensaje_contacto").insert({
-    tipo: "mayorista", nombre: empresa, negocio: empresa, whatsapp: esTel ? contacto : null, email: esMail ? contacto : null,
-    rubro: $("rubro").value, volumen: $("volumen").value, mensaje: detalle });
+  const { error } = await sb.from("mensaje_contacto").insert({ tipo: "mayorista", nombre: empresa, negocio: empresa, whatsapp: esTel ? contacto : null,
+    email: esMail ? contacto : null, rubro: $("rubro").value, volumen: $("volumen").value, mensaje: detalle });
   b.disabled = false; b.removeAttribute("data-cargando");
-  if (error) { $("error-mayor").innerHTML = '<div class="aviso error">No pudimos enviar tu solicitud. Intenta nuevamente o escríbenos por WhatsApp.</div>'; return; }
+  if (error) { $("error-mayor").innerHTML = '<div class="aviso error">La solicitud no se envió. Intenta de nuevo o escríbenos por WhatsApp.</div>'; return; }
   $("confirmacion-mayor").classList.add("mostrar"); e.target.reset();
 });
 </script>

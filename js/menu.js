@@ -14,7 +14,7 @@ function iniciarMenu(){
 function mostrarToast(mensaje, icono){
   var contenedor = document.getElementById("toast");
   if(!contenedor) return;
-  contenedor.innerHTML = "<span>" + (icono || "✓") + "</span><span>" + mensaje + "</span>";
+  contenedor.textContent = mensaje;
   contenedor.classList.add("mostrar");
   clearTimeout(contenedor._t);
   contenedor._t = setTimeout(function(){

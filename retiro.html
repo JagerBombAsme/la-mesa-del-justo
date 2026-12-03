@@ -3,154 +3,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mi pedido y retiro en tienda — La Mesa del Justo</title>
-<meta name="description" content="Confirma tu pedido, recibe tu código QR y retíralo en tienda.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Mi pedido — La Mesa del Justo</title>
+<meta name="description" content="Confirma tu pedido y retíralo en el local.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
 <header>
+<div class="letrero">
 <div class="header-inner">
-<a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
-<nav class="nav-principal" id="nav-principal">
+<a href="index.html" class="brand">La Mesa del Justo<small>Alimentos saludables</small></a>
+<div class="acciones">
+<a class="enlace-red" data-ig href="contacto.html" target="_blank" rel="noopener">Instagram</a>
+<a class="enlace-red" data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener">WhatsApp</a>
+<button class="boton-carrito" data-abrir-carrito aria-label="Ver mi pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><span>Mi pedido</span><span class="badge-contador hidden">0</span></button>
+<button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-principal">Menú</button>
+</div>
+</div>
+</div>
+<div class="toldo">
+<nav class="nav-principal" id="nav-principal" aria-label="Secciones">
 <a href="index.html">Inicio</a>
-<a href="catalogo.html">Tienda</a>
+<a href="catalogo.html">Productos</a>
 <a href="ofertas.html">Ofertas</a>
 <a href="mayoristas.html">Mayoristas</a>
-<a href="historia.html">Nuestra historia</a>
+<a href="historia.html">El local</a>
 <a href="contacto.html">Contacto</a>
 </nav>
-<div class="acciones">
-<div class="social-head">
-<a class="icon-btn" data-ig href="contacto.html" target="_blank" rel="noopener" aria-label="Instagram de La Mesa del Justo" title="Instagram">📷</a>
-<a class="icon-btn" data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener" aria-label="WhatsApp de La Mesa del Justo" title="WhatsApp">💬</a>
-</div>
-<button class="icon-btn" data-abrir-carrito aria-label="Ver mi pedido" title="Mi pedido">🛒<span class="badge-contador hidden">0</span></button>
-<button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
-</div>
 </div>
 </header>
+<main>
 
-<div class="page-banner">
-<div class="miga">Inicio / Mi pedido</div>
-<h1>Retiro en tienda</h1>
-<p>Revisa tu pedido, deja tus datos y recibe tu código QR. Te avisamos por WhatsApp cuando esté listo. Pagas al retirar.</p>
-</div>
+<section class="page-banner"><div class="contenedor">
+<h1>Mi pedido</h1>
+<p>Confirma tus productos y datos. Te avisamos por WhatsApp cuando esté listo y pagas al retirar.</p>
+</div></section>
 
 <div class="retiro-wrapper">
-<div class="pasos">
-<div id="p1" class="paso activo"><span class="num">1</span> Pedido</div>
-<div id="p2" class="paso"><span class="num">2</span> Tus datos</div>
-<div id="p3" class="paso"><span class="num">3</span> Confirmación</div>
-</div>
+<ol class="pasos" aria-label="Pasos del pedido" style="list-style:none;padding:0">
+<li id="p1" class="paso activo"><span class="num">1</span> Productos</li>
+<li id="p2" class="paso"><span class="num">2</span> Tus datos</li>
+<li id="p3" class="paso"><span class="num">3</span> Confirmación</li>
+</ol>
 
-<div id="vacio" class="panel hidden center">
+<div id="vacio" class="panel hidden">
 <h2>Tu pedido está vacío</h2>
-<p>Agrega productos desde el catálogo o las ofertas para continuar.</p>
-<a class="btn" href="catalogo.html">Ir al catálogo</a>
+<p>Agrega productos desde la tienda o las ofertas para continuar.</p>
+<a class="btn" href="catalogo.html">Ver productos</a>
 </div>
 
-<div id="formulario" class="panel hidden">
+<div id="formulario" class="hidden">
+<section class="panel">
 <div id="aviso-retirados"></div>
-<h2>Resumen del pedido</h2>
+<h2>Productos</h2>
 <div id="lista-productos"></div>
-<div class="total-linea"><span>Total referencial</span><span id="total-txt">$0</span></div>
-<p class="ayuda" style="margin-top:8px">Precios vigentes del catálogo. El pago se realiza en tienda al retirar. <a href="catalogo.html">Seguir agregando</a></p>
+<div class="total-linea"><span>Total</span><span id="total-txt">$0</span></div>
+<p class="ayuda">Precios vigentes del local. <a href="catalogo.html">Agregar más productos</a></p>
+</section>
 
-<form id="form-pedido" novalidate>
+<form id="form-pedido" class="panel" novalidate>
 <h2>Tus datos</h2>
-<div class="campo" id="campo-nombre">
-<label for="nombre">Nombre y apellido</label>
-<input id="nombre" placeholder="Ej: María Pérez" autocomplete="name" maxlength="150">
-<span class="error-msg">Ingresa tu nombre y apellido.</span>
+<div class="campo" id="campo-nombre"><label for="nombre">Nombre y apellido</label><input id="nombre" autocomplete="name" maxlength="150"><span class="error-msg">Escribe tu nombre y apellido.</span></div>
+<div class="grid-form">
+<div class="campo" id="campo-telefono"><label for="telefono">WhatsApp</label><input id="telefono" placeholder="+56 9 1234 5678" autocomplete="tel" inputmode="tel" maxlength="20"><span class="ayuda">Te escribimos aquí cuando el pedido esté listo.</span><span class="error-msg">Escribe un número de 8 a 16 dígitos, por ejemplo +56 9 1234 5678.</span></div>
+<div class="campo" id="campo-email"><label for="email">Correo (opcional)</label><input id="email" type="email" autocomplete="email" maxlength="150"><span class="error-msg">Revisa el correo o deja el campo vacío.</span></div>
 </div>
-<div class="campo" id="campo-telefono">
-<label for="telefono">WhatsApp</label>
-<input id="telefono" placeholder="+56 9 1234 5678" autocomplete="tel" inputmode="tel" maxlength="20">
-<span class="ayuda">Aquí te avisaremos cuando tu pedido esté listo.</span>
-<span class="error-msg">Ingresa un número válido, ej: +56 9 1234 5678.</span>
-</div>
-<div class="campo" id="campo-email">
-<label for="email">Correo (opcional)</label>
-<input id="email" type="email" placeholder="tucorreo@ejemplo.cl" autocomplete="email" maxlength="150">
-<span class="error-msg">Ingresa un correo válido o deja el campo vacío.</span>
-</div>
-<div class="campo">
-<label for="horario">Horario de retiro</label>
-<select id="horario"></select>
-</div>
-<div class="campo">
-<label for="observaciones">Observaciones (opcional)</label>
-<textarea id="observaciones" maxlength="500" placeholder="Ej: retira una tercera persona, agregar bolsas, etc."></textarea>
-</div>
+<div class="campo"><label for="horario">Horario de retiro</label><select id="horario"></select></div>
+<div class="campo"><label for="observaciones">Comentarios (opcional)</label><textarea id="observaciones" maxlength="500" placeholder="Por ejemplo: retira otra persona"></textarea></div>
 <div id="error-envio"></div>
 <button class="btn btn-bloque" id="btn-confirmar" type="submit">Confirmar pedido</button>
 </form>
 </div>
 
-<div id="final" class="panel hidden center">
-<div class="confirmacion">
-<h1>¡Pedido recibido!</h1>
-<div class="estado-pedido recibido" id="estado-final">Recibido</div>
-<p style="margin-top:14px">Revisaremos la disponibilidad y te avisaremos por WhatsApp cuando esté <b>listo para retirar</b>.</p>
-<h2 style="margin-top:22px">Código QR de retiro</h2>
-<div id="qrcode"></div>
+<section id="final" class="panel hidden center">
+<h2>Pedido recibido</h2>
+<p style="margin:0 auto 10px">Estado: <span class="estado-pedido recibido" id="estado-final">Recibido</span></p>
+<p style="margin:0 auto">Revisaremos el stock y te escribiremos por WhatsApp cuando esté listo para retirar.</p>
+<div id="qrcode" aria-label="Código QR del pedido"></div>
 <h3 id="numero-pedido"></h3>
 <div class="resumen-final-datos">
-<p><span>Cliente</span> <b id="cliente"></b></p>
+<p><span>Nombre</span> <b id="cliente"></b></p>
 <p><span>WhatsApp</span> <b id="telefono-final"></b></p>
-<p><span>Horario</span> <b id="hora"></b></p>
-<p><span>Total referencial</span> <b id="total-final"></b></p>
+<p><span>Retiro</span> <b id="hora"></b></p>
+<p><span>Total a pagar en el local</span> <b id="total-final"></b></p>
 </div>
-<p style="margin-top:18px">Guarda este código o toma una captura. Muéstralo en tienda para retirar y pagar.</p>
-<a class="btn btn-outline" href="catalogo.html">Volver al catálogo</a>
-</div>
-</div>
+<p style="margin:0 auto 18px">Guarda el número o una captura del código. Lo mostrarás al retirar.</p>
+<a class="btn btn-outline" href="catalogo.html">Volver a productos</a>
+</section>
 
-<div class="panel consulta-box">
-<h2>Consultar el estado de mi pedido</h2>
+<section class="panel consulta-box">
+<h2>Revisar el estado de un pedido</h2>
 <form id="form-consulta" novalidate>
 <div class="campo" style="margin:0"><label for="c-codigo">Número de pedido</label><input id="c-codigo" placeholder="LMJ-123456" maxlength="20"></div>
-<div class="campo" style="margin:0"><label for="c-telefono">WhatsApp usado</label><input id="c-telefono" placeholder="+56 9 1234 5678" inputmode="tel" maxlength="20"></div>
-<button class="btn" type="submit">Consultar</button>
+<div class="campo" style="margin:0"><label for="c-telefono">WhatsApp del pedido</label><input id="c-telefono" inputmode="tel" maxlength="20"></div>
+<button class="btn" type="submit">Revisar estado</button>
 </form>
 <div id="resultado-consulta" style="margin-top:16px" aria-live="polite"></div>
-</div>
+</section>
 </div>
 
+</main>
 <footer>
 <div class="footer-grid">
-<div class="footer-brand">
-<a href="index.html" class="brand">La Mesa <span>del Justo</span></a>
-<p>Frutos secos, huevos y alimentos seleccionados para tu hogar o negocio, con retiro en tienda.</p>
-<div class="footer-social">
-<a data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
-<a data-ig href="contacto.html" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
-</div>
+<div>
+<a href="index.html" class="brand">La Mesa del Justo</a>
+<p>Frutos secos, huevos, harinas y productos de almacén. Pide en línea y retira en el local.</p>
 </div>
 <div>
-<h4>Tienda</h4>
-<a href="catalogo.html">Catálogo</a>
+<h4>Comprar</h4>
+<a href="catalogo.html">Productos</a>
 <a href="ofertas.html">Ofertas</a>
-<a href="mayoristas.html">Venta mayorista</a>
-<a href="retiro.html">Mi pedido y retiro</a>
+<a href="mayoristas.html">Compras por volumen</a>
+<a href="retiro.html">Mi pedido</a>
 </div>
 <div>
-<h4>Empresa</h4>
-<a href="historia.html">Nuestra historia</a>
-<a href="contacto.html">Contacto</a>
+<h4>Contacto</h4>
+<a data-wa="Hola, tengo una consulta" href="contacto.html" target="_blank" rel="noopener">WhatsApp</a>
+<a data-ig href="contacto.html" target="_blank" rel="noopener">Instagram</a>
+<a href="contacto.html">Escribir un mensaje</a>
 <a href="admin.html">Acceso administrador</a>
 </div>
 <div>
-<h4>Atención</h4>
-<p><span data-cfg="horario">Lunes a sábado, 9:00 a 19:00 hrs</span><br><span data-cfg="telefono">+56 9 1234 5678</span><br><span data-cfg="email">hola@lamesadeljusto.cl</span><br><span data-cfg="direccion">Av. Los Almendros 482, Santiago</span></p>
+<h4>El local</h4>
+<p><span data-cfg="direccion">Dirección por confirmar</span><br><span data-cfg="horario">Horario por confirmar</span><br><span data-cfg="telefono"></span><br><span data-cfg="email"></span></p>
 </div>
 </div>
-<div class="footer-bottom">
-<span>© 2026 La Mesa del Justo SpA</span>
-<span>Retiro en tienda · Pago al retirar</span>
-</div>
+<div class="footer-bottom">© 2026 La Mesa del Justo SpA. Retiro en el local y pago al retirar.</div>
 </footer>
 <script src="js/menu.js"></script>
 <script type="module">
@@ -158,71 +137,53 @@ import { sb, esc, clp, carrito, productosDelCarrito, config, ESTADOS } from "./j
 const $ = id => document.getElementById(id);
 const cfg = await config();
 $("horario").innerHTML = String(cfg.horarios_retiro || "Por coordinar").split("|").map(h => `<option>${esc(h.trim())}</option>`).join("");
-
 let resumen = { lineas: [], total: 0 };
 async function cargar() {
   if (!carrito.unidades()) { $("vacio").classList.remove("hidden"); $("formulario").classList.add("hidden"); return; }
   try { resumen = await productosDelCarrito(); }
-  catch { $("formulario").classList.remove("hidden"); $("lista-productos").innerHTML = '<div class="aviso error">No pudimos cargar tu pedido. Revisa tu conexión.</div>'; return; }
+  catch { $("formulario").classList.remove("hidden"); $("lista-productos").innerHTML = '<div class="aviso error">No se pudo cargar tu pedido. Revisa tu conexión y recarga la página.</div>'; return; }
   if (!resumen.lineas.length) { $("vacio").classList.remove("hidden"); $("formulario").classList.add("hidden"); }
   else {
     $("vacio").classList.add("hidden"); $("formulario").classList.remove("hidden");
-    $("lista-productos").innerHTML = resumen.lineas.map(l =>
-      `<div class="producto"><span>${esc(l.nombre)}${l.cantidad > 1 ? " ×" + l.cantidad : ""}</span><b>${clp(l.subtotal)}</b></div>`).join("");
+    $("lista-productos").innerHTML = resumen.lineas.map(l => `<div class="producto"><span>${esc(l.nombre)} × ${l.cantidad}</span><b>${clp(l.subtotal)}</b></div>`).join("");
     $("total-txt").textContent = clp(resumen.total);
   }
-  if (resumen.retirados?.length) $("aviso-retirados").innerHTML =
-    `<div class="aviso">Quitamos de tu pedido productos que ya no están disponibles: ${resumen.retirados.map(esc).join(", ")}.</div>`;
+  if (resumen.retirados?.length) $("aviso-retirados").innerHTML = `<div class="aviso">Quitamos productos que se agotaron: ${resumen.retirados.map(esc).join(", ")}.</div>`;
 }
 await cargar();
 document.addEventListener("carrito:cambio", () => { if ($("final").classList.contains("hidden")) cargar(); });
-
-function marcar(id, ok) { $("campo-" + id).classList.toggle("con-error", !ok); $("campo-" + id).classList.toggle("valido", ok); return ok; }
-["nombre", "telefono", "email"].forEach(id => $(id).addEventListener("input", () => $("campo-" + id).classList.remove("con-error")));
-
+function marcar(id, ok) { $("campo-" + id).classList.toggle("con-error", !ok); return ok; }
+["nombre", "telefono", "email"].forEach(id => $(id).addEventListener("input", () => { $("campo-" + id).classList.remove("con-error"); $("p2").className = "paso activo"; $("p1").className = "paso completado"; }));
 $("form-pedido").addEventListener("submit", async e => {
   e.preventDefault();
   const nombre = $("nombre").value.trim(), tel = $("telefono").value.trim(), email = $("email").value.trim();
-  const ok = [marcar("nombre", nombre.length > 2 && nombre.includes(" ")),
-              marcar("telefono", /^\+?[0-9 ]{8,16}$/.test(tel)),
+  const ok = [marcar("nombre", nombre.length > 2 && nombre.includes(" ")), marcar("telefono", /^\+?[0-9 ]{8,16}$/.test(tel)),
               marcar("email", email === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))].every(Boolean);
-  if (!ok) return;
-  $("p1").className = "paso completado"; $("p2").className = "paso activo";
-  const btn = $("btn-confirmar"); btn.disabled = true; btn.setAttribute("data-cargando", "true");
-  $("error-envio").innerHTML = "";
-  const items = resumen.lineas.map(l => ({ id_producto: l.id_producto, cantidad: l.cantidad }));
-  const { data, error } = await sb.rpc("registrar_pedido", {
-    p_nombre: nombre, p_telefono: tel, p_email: email, p_horario: $("horario").value,
-    p_observaciones: $("observaciones").value, p_items: items });
+  if (!ok) { e.target.querySelector(".con-error input")?.focus(); return; }
+  const btn = $("btn-confirmar"); btn.disabled = true; btn.setAttribute("data-cargando", "true"); $("error-envio").innerHTML = "";
+  const { data, error } = await sb.rpc("registrar_pedido", { p_nombre: nombre, p_telefono: tel, p_email: email, p_horario: $("horario").value,
+    p_observaciones: $("observaciones").value, p_items: resumen.lineas.map(l => ({ id_producto: l.id_producto, cantidad: l.cantidad })) });
   btn.disabled = false; btn.removeAttribute("data-cargando");
-  if (error || !data?.length) {
-    $("error-envio").innerHTML = `<div class="aviso error">No pudimos registrar tu pedido: ${esc(error?.message || "intenta nuevamente")}.</div>`;
-    await cargar(); return;
-  }
+  if (error || !data?.length) { $("error-envio").innerHTML = `<div class="aviso error">No se registró el pedido: ${esc(error?.message || "intenta de nuevo")}.</div>`; await cargar(); return; }
   const r = data[0];
   carrito.vaciar();
-  $("p2").className = "paso completado"; $("p3").className = "paso activo";
+  $("p1").className = "paso completado"; $("p2").className = "paso completado"; $("p3").className = "paso activo";
   $("formulario").classList.add("hidden"); $("final").classList.remove("hidden");
   $("numero-pedido").textContent = "Pedido " + r.codigo;
-  $("cliente").textContent = nombre; $("telefono-final").textContent = tel;
-  $("hora").textContent = $("horario").value; $("total-final").textContent = clp(r.total);
-  $("qrcode").innerHTML = "";
-  new QRCode($("qrcode"), { text: r.codigo, width: 200, height: 200 });
+  $("cliente").textContent = nombre; $("telefono-final").textContent = tel; $("hora").textContent = $("horario").value; $("total-final").textContent = clp(r.total);
+  $("qrcode").innerHTML = ""; new QRCode($("qrcode"), { text: r.codigo, width: 190, height: 190 });
   $("c-codigo").value = r.codigo; $("c-telefono").value = tel;
-  window.scrollTo({ top: $("final").offsetTop - 90, behavior: "smooth" });
+  $("final").scrollIntoView({ behavior: "smooth", block: "start" });
 });
-
 $("form-consulta").addEventListener("submit", async e => {
   e.preventDefault();
-  const out = $("resultado-consulta");
-  const codigo = $("c-codigo").value.trim(), tel = $("c-telefono").value.trim();
-  if (!codigo || !tel) { out.innerHTML = '<div class="aviso error">Ingresa el número de pedido y el WhatsApp con que lo hiciste.</div>'; return; }
-  out.innerHTML = '<div class="cargando">Buscando…</div>';
+  const out = $("resultado-consulta"), codigo = $("c-codigo").value.trim(), tel = $("c-telefono").value.trim();
+  if (!codigo || !tel) { out.innerHTML = '<div class="aviso error">Escribe el número de pedido y el WhatsApp que usaste.</div>'; return; }
   const { data, error } = await sb.rpc("consultar_pedido", { p_codigo: codigo, p_telefono: tel });
-  if (error || !data?.length) { out.innerHTML = '<div class="aviso error">No encontramos un pedido con esos datos.</div>'; return; }
+  if (error || !data?.length) { out.innerHTML = '<div class="aviso error">No hay un pedido con ese número y WhatsApp. Revisa ambos datos.</div>'; return; }
   const p = data[0];
-  out.innerHTML = `<div class="aviso"><b>${esc(p.codigo)}</b> · ${esc(p.nombre_cliente)} · ${clp(p.total)}<br>
-    Estado: <span class="estado-pedido ${esc(p.estado)}">${esc(ESTADOS[p.estado] || p.estado)}</span> · Retiro: ${esc(p.horario_retiro)}</div>`;
+  out.innerHTML = `<div class="aviso"><b>${esc(p.codigo)}</b>, a nombre de ${esc(p.nombre_cliente)}, por ${clp(p.total)}.<br>
+    Estado: <span class="estado-pedido ${esc(p.estado)}">${esc(ESTADOS[p.estado] || p.estado)}</span>. Retiro: ${esc(p.horario_retiro)}.</div>`;
 });
 const pre = new URLSearchParams(location.search).get("codigo");
 if (pre) $("c-codigo").value = pre;
