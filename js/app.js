@@ -163,7 +163,7 @@ export async function pintarCarrito() {
   if (!cont) return;
   const ir = document.getElementById("ir-retiro");
   if (!carrito.unidades()) {
-    cont.innerHTML = '<div class="carrito-vacio">Aún no agregas productos.<br>Explora el catálogo y arma tu pedido.</div>';
+    cont.innerHTML = '<div class="carrito-vacio"><img class="img-vacio" src="imagenes/decorativos/envase-kraft.webp" alt="">Aún no agregas productos.<br>Explora el catálogo y arma tu pedido.</div>';
     document.getElementById("carrito-total").textContent = "$0";
     ir.classList.add("deshabilitado"); ir.setAttribute("aria-disabled", "true");
     return;

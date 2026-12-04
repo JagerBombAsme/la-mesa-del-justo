@@ -156,7 +156,7 @@ function render() {
   const l = filtrados();
   document.getElementById("contador-resultados").textContent = l.length + (l.length === 1 ? " producto encontrado" : " productos encontrados");
   if (!l.length) {
-    grid.innerHTML = '<div class="sin-resultados"><h3>No encontramos productos</h3><p>Prueba con otra palabra, otra categoría o sube el precio máximo.</p></div>';
+    grid.innerHTML = '<div class="sin-resultados"><img class="img-vacio" src="imagenes/decorativos/cuchara-avena.webp" alt=""><h3>No encontramos productos</h3><p>Prueba con otra palabra, otra categoría o sube el precio máximo.</p></div>';
     return;
   }
   grid.innerHTML = l.map(p => {
